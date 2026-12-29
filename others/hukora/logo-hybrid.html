@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — The h-Ring (M1 × M5 fusion)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #101014; color: #f5f5f7; padding: 40px 24px 60px; }
+  header { max-width: 980px; margin: 0 auto 30px; text-align: center; }
+  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  header p { color: #a1a1aa; margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .card { border-radius: 20px; padding: 34px 30px 24px; margin-bottom: 18px; border: 1px solid #26262e; background: #17171c; }
+  .card.light { background: #f8f8f6; color: #131315; }
+  .stage { display: flex; align-items: center; justify-content: center; }
+  .name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 22px; }
+  .name .n { color: #ff3b1f; }
+  .desc { color: #8e8e96; font-size: 14px; line-height: 1.55; margin-top: 7px; max-width: 680px; }
+  .card.light .desc { color: #5c5c60; }
+  .rec { display:inline-block; margin-top:12px; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; background:#ff3b1f; color:#fff; }
+  .grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid3 .card { margin-bottom: 0; }
+  .anatomy { display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:18px; }
+  .anatomy .card { margin-bottom: 0; }
+  .anatomy ul { list-style:none; margin-top:4px; }
+  .anatomy li { color:#b9b9c0; font-size:14.5px; line-height:1.5; padding:8px 0 8px 24px; position:relative; border-top:1px solid #22222a; }
+  .anatomy li:first-child { border-top:none; }
+  .anatomy li::before { content:"•"; position:absolute; left:2px; color:#ff3b1f; font-weight:800; }
+  .anatomy b { color:#fff; }
+  .sizes { display:flex; align-items:flex-end; gap:40px; justify-content:center; flex-wrap:wrap; }
+  .sizes .lbl { text-align:center; color:#8e8e96; font-size:11px; margin-top:10px; letter-spacing:1px; }
+  .lockup { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .wm { font-size: 64px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; display: inline-flex; align-items: baseline; }
+  .o { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 0.705em; height: 0.705em; border-radius: 50%; border: 0.118em solid currentColor; margin: 0 0.015em; transform: translateY(-0.015em); flex: none; }
+  .o svg { width: 40%; height: 40%; margin-left: 9%; display:block; }
+  footer { text-align:center; color:#71717a; font-size:14px; margin-top:8px; }
+  @media (max-width: 720px) { .grid3, .anatomy { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <h1>hukora — the h-Ring</h1>
+  <p>M1 (Play-O tile) × M5 (h-monogram) fused into one glyph · hukora.app</p>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="card">
+    <div class="stage">
+      <svg width="190" height="190" viewBox="0 0 100 100">
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+        <!-- h stem -->
+        <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#fff"/>
+        <!-- arch connector into ring -->
+        <path d="M36 56 H55" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+        <!-- the o-ring -->
+        <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="8.5"/>
+        <!-- play -->
+        <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">★</span> The h-Ring — hero mark</div>
+    <p class="desc">One continuous idea: the <b>h</b> grows an arch, and the arch <i>becomes</i> the play-O from your wordmark. Initial + word + video in a single shape — this is the ownable, trademark-able version of M1+M5.</p>
+    <span class="rec">Recommended</span>
+  </div>
+
+  <!-- ANATOMY + LOCKUP -->
+  <div class="anatomy">
+    <div class="card">
+      <div class="name" style="margin-top:0"><span class="n">Anatomy</span> — why it's unique</div>
+      <ul>
+        <li><b>Stem = "h"</b> — your initial, Hukora's first letter.</li>
+        <li><b>Arch = the hook</b> — a nod to where the name came from (Hookora → Hukora), and to Hook Lab.</li>
+        <li><b>Ring = the "o"</b> — lifted straight from the wordmark, same weight.</li>
+        <li><b>Play = the product</b> — orange-red, the only colour, exactly like the wordmark.</li>
+        <li><b>No competitor has this shape</b> — every rival clipper uses a generic play button or scissors.</li>
+      </ul>
+    </div>
+    <div class="card light">
+      <div class="lockup" style="min-height:150px">
+        <svg width="86" height="86" viewBox="0 0 100 100">
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#131315"/>
+          <path d="M36 56 H55" stroke="#131315" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#131315" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="wm" style="font-size:52px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div class="name"><span class="n">Lockup</span> — mark + wordmark</div>
+      <p class="desc">Bare mark (black on light) beside the Play-O wordmark. The ring appears twice — in the icon and in the "o" — that's what makes it a system, not just a logo.</p>
+    </div>
+  </div>
+
+  <!-- VARIATIONS -->
+  <div class="grid3">
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="url(#tileGrad)"/>
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#fff"/>
+          <path d="M36 56 H55" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#fff" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="name"><span class="n">V1</span> Gradient tile</div>
+      <p class="desc">For launch moments and ads — maximum scroll-stopping colour. Play turns white so the gradient stays the hero.</p>
+    </div>
+    <div class="card">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 100 100">
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#fff"/>
+          <path d="M36 56 H55" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="name"><span class="n">V2</span> Bare — on dark</div>
+      <p class="desc">Tile-less version for overlays, intros and watermarks on clips. White glyph + orange play sits cleanly on any footage.</p>
+    </div>
+    <div class="card light">
+      <div class="stage">
+        <svg width="120" height="120" viewBox="0 0 100 100">
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#131315"/>
+          <path d="M36 56 H55" stroke="#131315" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#131315" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="name"><span class="n">V3</span> Bare — on light</div>
+      <p class="desc">For documents, the website header area and email. Same glyph, ink instead of white — one mark, every surface.</p>
+    </div>
+  </div>
+
+  <!-- SIZES -->
+  <div class="card" style="margin-top:18px">
+    <div class="sizes">
+      <div>
+        <svg width="92" height="92" viewBox="0 0 100 100">
+          <rect width="100" height="100" fill="#131315"/>
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#fff"/>
+          <path d="M36 56 H55" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">AVATAR (CIRCLE CROP)</div>
+      </div>
+      <div>
+        <svg width="48" height="48" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <rect x="26" y="22" width="10.5" height="56" rx="5.25" fill="#fff"/>
+          <path d="M36 56 H55" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M59.5 48.5 L72 56 L59.5 63.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">APP ICON</div>
+      </div>
+      <div>
+        <svg width="32" height="32" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <rect x="25" y="21" width="12" height="58" rx="6" fill="#fff"/>
+          <path d="M37 56 H55" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="9.5"/>
+          <path d="M59 47.5 L72.5 56 L59 64.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">FAVICON 32PX (BOLDER)</div>
+      </div>
+      <div>
+        <svg width="16" height="16" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <rect x="25" y="21" width="12" height="58" rx="6" fill="#fff"/>
+          <path d="M37 56 H55" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+          <circle cx="64" cy="56" r="15.5" fill="none" stroke="#fff" stroke-width="9.5"/>
+          <path d="M59 47.5 L72.5 56 L59 64.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">FAVICON 16PX (BOLDER)</div>
+      </div>
+    </div>
+    <div class="name"><span class="n">Sizes</span> — avatar → favicon</div>
+    <p class="desc">Honest note: at 16–32px the h stem and arch start to merge, so the favicon version gets <b>bolder strokes</b> (shown above). The ring+play stays readable — which is the part people remember.</p>
+  </div>
+
+  <footer>If this direction feels right, say "finalize" and I'll export the full pack: SVG masters, PNGs at all sizes, favicon set, avatars, and watermark files.</footer>
+
+</div>
+
+</body>
+</html>

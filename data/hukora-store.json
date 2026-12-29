@@ -1,0 +1,1935 @@
+{
+  "version": 1,
+  "workspaces": [
+    {
+      "id": "ws-demo-sample",
+      "name": "Sample workspace — Agents in Production",
+      "niche": "AI / software podcast",
+      "plan": "dfy",
+      "platformConnections": {},
+      "consentFlags": {
+        "trainingOptIn": true
+      },
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "Shipping Small: AI Products",
+      "sourceType": "upload",
+      "fileName": "proj-shipping-small-24.mp4",
+      "durationSec": 2700,
+      "formatProfile": "two-person",
+      "language": "en",
+      "status": "ready",
+      "transcriptSource": "sample",
+      "rights": {
+        "basis": "recorded-by-me",
+        "proofNote": "Sample seed — fictional demo content.",
+        "attestedBy": "sample-seed",
+        "attestedAt": "2026-12-29T17:01:11.286Z"
+      },
+      "origin": "sample-seed",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "The Quiet Migration",
+      "sourceType": "upload",
+      "fileName": "proj-quiet-migration-23.mp4",
+      "durationSec": 3120,
+      "formatProfile": "two-person",
+      "language": "en",
+      "status": "ready",
+      "transcriptSource": "sample",
+      "rights": {
+        "basis": "recorded-by-me",
+        "proofNote": "Sample seed — fictional demo content.",
+        "attestedBy": "sample-seed",
+        "attestedAt": "2026-12-29T17:01:11.286Z"
+      },
+      "origin": "sample-seed",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "Pricing AI in Public",
+      "sourceType": "upload",
+      "fileName": "proj-pricing-ai-25.mp4",
+      "durationSec": 2460,
+      "formatProfile": "two-person",
+      "language": "en",
+      "status": "ready",
+      "transcriptSource": "sample",
+      "rights": {
+        "basis": "recorded-by-me",
+        "proofNote": "Sample seed — fictional demo content.",
+        "attestedBy": "sample-seed",
+        "attestedAt": "2026-12-29T17:01:11.286Z"
+      },
+      "origin": "sample-seed",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    }
+  ],
+  "transcriptSegments": [
+    {
+      "id": "seg-cf680491",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 724,
+      "endSec": 766,
+      "speaker": "Maya Chen",
+      "text": "Nobody believes the demo. They believe the deploy. If it isn’t running for a real user on Friday, it’s a science project.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-aeba162d",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 1297,
+      "endSec": 1352,
+      "speaker": "Devon Okafor",
+      "text": "Your retry loop retries three times and calls it resilience. It’s just an confident way to fail slower.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-ee0f5f70",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 472,
+      "endSec": 520,
+      "speaker": "Devon Okafor",
+      "text": "Every eval we run takes four minutes, top to bottom. If yours takes longer, nobody runs it — and then you’re shipping on vibes.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-c3fe53ae",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 1990,
+      "endSec": 2027,
+      "speaker": "Maya Chen",
+      "text": "What if you charged for the resolved ticket instead of the tokens? Your customers don’t care about tokens. They care that the ticket closed.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-d9eb262e",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 48,
+      "endSec": 81,
+      "speaker": "Maya Chen",
+      "text": "Our old intro track got claimed on clip three. Three. So now every sting we use is licensed before it ever touches the timeline.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-c6879855",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 1646,
+      "endSec": 1697,
+      "speaker": "Devon Okafor",
+      "text": "The model is a black box. The log line isn’t. Fix your logging and half your ‘AI problems’ become ordinary bugs you already know how to fix.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-e12d4252",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 2343,
+      "endSec": 2387,
+      "speaker": "Devon Okafor",
+      "text": "At ten thousand users it won’t be the model that breaks. It’ll be the boring queue you never looked at because the demo was fast.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-5e83da39",
+      "videoId": "ep-proj-shipping-small-24",
+      "startSec": 2508,
+      "endSec": 2547,
+      "speaker": "Maya Chen",
+      "text": "I’ll take the engineer with good judgement and no prompt tricks over the prompt wizard who can’t debug. Every single time.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-be0d3d83",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 192,
+      "endSec": 233,
+      "speaker": "Priya Nair",
+      "text": "Nobody should be able to deploy from their laptop. The button is the bug — remove it and half your incidents retire with it.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-9d3b8e5e",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 580,
+      "endSec": 632,
+      "speaker": "Priya Nair",
+      "text": "People blame the monolith for latency that comes from one unindexed query. The architecture is innocent; the query plan is guilty.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-64bb3994",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 965,
+      "endSec": 1012,
+      "speaker": "Maya Chen",
+      "text": "We moved forty services over a quarter and nobody noticed — because we shipped the seams first and the rewrites second.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-dab88961",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 1471,
+      "endSec": 1509,
+      "speaker": "Priya Nair",
+      "text": "Everyone budgets for the deploy. Nobody budgets for the rollback — which is the deploy you actually run when it matters.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-ff34d383",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 1918,
+      "endSec": 1967,
+      "speaker": "Maya Chen",
+      "text": "We bought three observability tools before we wrote one useful dashboard. The habit was the missing technology.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-3152b4df",
+      "videoId": "ep-proj-quiet-migration-23",
+      "startSec": 2660,
+      "endSec": 2704,
+      "speaker": "Priya Nair",
+      "text": "Give me the engineer who reads logs at midnight over the one with ten certifications. Curiosity pages better than credentials.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-bc798045",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 138,
+      "endSec": 177,
+      "speaker": "Sam Whitfield",
+      "text": "Nobody reads your pricing page. They scan it for the number that scares them least — design for the scan, not the read.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-982f8c0e",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 524,
+      "endSec": 569,
+      "speaker": "Sam Whitfield",
+      "text": "Tokens are your cost, not your customer's price. If your pricing page leads with tokens, you've published your grocery list.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-1e27f4f1",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 867,
+      "endSec": 909,
+      "speaker": "Maya Chen",
+      "text": "Free isn't generous or greedy — it's a positioning decision. Ours exists so the middle tier has something to be the middle of.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-c576ad5f",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 1269,
+      "endSec": 1305,
+      "speaker": "Sam Whitfield",
+      "text": "When your competitor publishes pricing, they've done your market research in public. Thank them, then undercut the confusion, not the price.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-e2d475e7",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 52,
+      "endSec": 86,
+      "speaker": "Maya Chen",
+      "text": "Our podcast jingle was four seconds of someone else's song. Four seconds — long enough for a claim, short enough to miss in review.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "seg-dac26cee",
+      "videoId": "ep-proj-pricing-ai-25",
+      "startSec": 2027,
+      "endSec": 2067,
+      "speaker": "Sam Whitfield",
+      "text": "Every discount is an interest payment on pricing you didn't believe in. Fix the belief, not the invoice line.",
+      "confidence": null,
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-1",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "The deploy is the demo",
+      "startSec": 724,
+      "endSec": 766,
+      "durationSec": 42,
+      "topicTags": [
+        "Agents in production"
+      ],
+      "predictedScore": 91,
+      "predictedRetentionPct": 72,
+      "scoreReasons": [
+        "Opens on the strongest line in the episode — no greeting, no setup.",
+        "Self-contained argument: claim, evidence, payoff in 42 seconds.",
+        "Contrarian framing travels well to cold audiences."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-2",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "Your retry loop is lying to you",
+      "startSec": 1297,
+      "endSec": 1352,
+      "durationSec": 55,
+      "topicTags": [
+        "Agent reliability"
+      ],
+      "predictedScore": 88,
+      "predictedRetentionPct": 69,
+      "scoreReasons": [
+        "Names a mistake most teams make weekly — high save/share intent.",
+        "Devon's sharpest line; guest clips often outperform host clips.",
+        "Complete arc: mistake → mechanism → fix rule."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-3",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "The 4-minute eval harness",
+      "startSec": 472,
+      "endSec": 520,
+      "durationSec": 48,
+      "topicTags": [
+        "Evals"
+      ],
+      "predictedScore": 89,
+      "predictedRetentionPct": 66,
+      "scoreReasons": [
+        "Specific number in the first line — credible and save-worthy.",
+        "Tutorial-grade value: viewers can act on it today.",
+        "Short runtime suits repeat loops back to the start."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-4",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "Price the outcome, not the token",
+      "startSec": 1990,
+      "endSec": 2027,
+      "durationSec": 37,
+      "topicTags": [
+        "Pricing"
+      ],
+      "predictedScore": 85,
+      "predictedRetentionPct": 63,
+      "scoreReasons": [
+        "Direct question open — the format viewers answer in comments.",
+        "Pricing is your audience's most-asked topic (see clip comments pattern).",
+        "Tight 37s runtime leaves room for a pinned follow-up angle."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-5",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "The intro music we almost shipped",
+      "startSec": 48,
+      "endSec": 81,
+      "durationSec": 33,
+      "topicTags": [
+        "Production"
+      ],
+      "predictedScore": 83,
+      "predictedRetentionPct": 59,
+      "scoreReasons": [
+        "Honest production story — builds trust with improving retention.",
+        "Contains the episode's intro sting under dialogue (see Safety Check).",
+        "Short, warm, and distinct from the technical clips around it."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-6",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "Logs are the product",
+      "startSec": 1646,
+      "endSec": 1697,
+      "durationSec": 51,
+      "topicTags": [
+        "Observability"
+      ],
+      "predictedScore": 86,
+      "predictedRetentionPct": 56,
+      "scoreReasons": [
+        "Reframing claim with an immediate practical payoff.",
+        "Calm delivery mid-clip; hook variant A front-loads it.",
+        "Strong save intent with engineering audiences."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-7",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "What breaks first at 10,000 users",
+      "startSec": 2343,
+      "endSec": 2387,
+      "durationSec": 44,
+      "topicTags": [
+        "Scaling"
+      ],
+      "predictedScore": 87,
+      "predictedRetentionPct": 53,
+      "scoreReasons": [
+        "Scale anxiety hook — highly relevant to this audience.",
+        "Answer is counter-intuitive, rewarding full watches.",
+        "Natural paired post with Clip 2 (reliability theme)."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "clip-8",
+      "videoId": "ep-proj-shipping-small-24",
+      "workspaceId": "ws-demo-sample",
+      "title": "Hire for judgement, not prompts",
+      "startSec": 2508,
+      "endSec": 2547,
+      "durationSec": 39,
+      "topicTags": [
+        "Hiring"
+      ],
+      "predictedScore": 84,
+      "predictedRetentionPct": 50,
+      "scoreReasons": [
+        "Closes the pack with a values clip — good for weekend posting.",
+        "Maya's most direct delivery in the episode.",
+        "Debate-friendly; likely comment volume driver."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-1",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "Delete the deploy button",
+      "startSec": 192,
+      "endSec": 233,
+      "durationSec": 41,
+      "topicTags": [
+        "Deployments"
+      ],
+      "predictedScore": 90,
+      "predictedRetentionPct": 70,
+      "scoreReasons": [
+        "Opens on a provocation every platform team has felt.",
+        "Self-contained moment — the payoff lands inside 41 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-2",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "Your monolith isn't slow — your queries are",
+      "startSec": 580,
+      "endSec": 632,
+      "durationSec": 52,
+      "topicTags": [
+        "Databases"
+      ],
+      "predictedScore": 87,
+      "predictedRetentionPct": 67,
+      "scoreReasons": [
+        "Contrarian reframe with a concrete debugging payoff.",
+        "Self-contained moment — the payoff lands inside 52 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-3",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "The migration nobody noticed",
+      "startSec": 965,
+      "endSec": 1012,
+      "durationSec": 47,
+      "topicTags": [
+        "Migration"
+      ],
+      "predictedScore": 84,
+      "predictedRetentionPct": 64,
+      "scoreReasons": [
+        "Story shape viewers can borrow for their own migrations.",
+        "Self-contained moment — the payoff lands inside 47 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-4",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "What does a rollback actually cost?",
+      "startSec": 1471,
+      "endSec": 1509,
+      "durationSec": 38,
+      "topicTags": [
+        "Incidents"
+      ],
+      "predictedScore": 80,
+      "predictedRetentionPct": 60,
+      "scoreReasons": [
+        "Question open that gets engineers doing the maths in replies.",
+        "Self-contained moment — the payoff lands inside 38 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-5",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "Observability is a habit, not a purchase",
+      "startSec": 1918,
+      "endSec": 1967,
+      "durationSec": 49,
+      "topicTags": [
+        "Observability"
+      ],
+      "predictedScore": 77,
+      "predictedRetentionPct": 57,
+      "scoreReasons": [
+        "Quiet claim that lands with senior engineers.",
+        "Self-contained moment — the payoff lands inside 49 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-6",
+      "videoId": "ep-proj-quiet-migration-23",
+      "workspaceId": "ws-demo-sample",
+      "title": "Hire the person who reads logs at midnight",
+      "startSec": 2660,
+      "endSec": 2704,
+      "durationSec": 44,
+      "topicTags": [
+        "Hiring"
+      ],
+      "predictedScore": 73,
+      "predictedRetentionPct": 53,
+      "scoreReasons": [
+        "Values closer — debate-friendly and warm.",
+        "Self-contained moment — the payoff lands inside 44 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "posted",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-1",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "Nobody reads your pricing page",
+      "startSec": 138,
+      "endSec": 177,
+      "durationSec": 39,
+      "topicTags": [
+        "Pricing pages"
+      ],
+      "predictedScore": 91,
+      "predictedRetentionPct": 71,
+      "scoreReasons": [
+        "Opens with a behaviour claim founders recognise instantly.",
+        "Self-contained moment — the payoff lands inside 39 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-2",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "Tokens are a cost, not a price",
+      "startSec": 524,
+      "endSec": 569,
+      "durationSec": 45,
+      "topicTags": [
+        "Unit economics"
+      ],
+      "predictedScore": 88,
+      "predictedRetentionPct": 68,
+      "scoreReasons": [
+        "Reframe with a memorable grocery-list metaphor.",
+        "Self-contained moment — the payoff lands inside 45 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-3",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "The $0 tier is a positioning decision",
+      "startSec": 867,
+      "endSec": 909,
+      "durationSec": 42,
+      "topicTags": [
+        "Freemium"
+      ],
+      "predictedScore": 85,
+      "predictedRetentionPct": 65,
+      "scoreReasons": [
+        "Counter-intuitive freemium take from a founder who ran it.",
+        "Self-contained moment — the payoff lands inside 42 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-4",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "Your competitor's price is a gift",
+      "startSec": 1269,
+      "endSec": 1305,
+      "durationSec": 36,
+      "topicTags": [
+        "Competition"
+      ],
+      "predictedScore": 82,
+      "predictedRetentionPct": 62,
+      "scoreReasons": [
+        "Direct energy; invites founders to share their own undercut stories.",
+        "Self-contained moment — the payoff lands inside 36 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-5",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "The jingle nobody licensed",
+      "startSec": 52,
+      "endSec": 86,
+      "durationSec": 34,
+      "topicTags": [
+        "Production"
+      ],
+      "predictedScore": 78,
+      "predictedRetentionPct": 58,
+      "scoreReasons": [
+        "Confession story; also carries the episode's unlicensed sting (see Safety Check).",
+        "Self-contained moment — the payoff lands inside 34 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-6",
+      "videoId": "ep-proj-pricing-ai-25",
+      "workspaceId": "ws-demo-sample",
+      "title": "Discounts are interest payments",
+      "startSec": 2027,
+      "endSec": 2067,
+      "durationSec": 40,
+      "topicTags": [
+        "Discounting"
+      ],
+      "predictedScore": 75,
+      "predictedRetentionPct": 55,
+      "scoreReasons": [
+        "Closer with a quotable money metaphor.",
+        "Self-contained moment — the payoff lands inside 40 seconds.",
+        "Cut clean at natural breaths; captions sit in safe zones."
+      ],
+      "framingMode": "two-person-switch",
+      "status": "approved",
+      "createdBy": "sample",
+      "createdAt": "2026-12-29T17:01:11.286Z"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "c1-a",
+      "clipId": "clip-1",
+      "text": "Nobody believes the demo. They believe the deploy.",
+      "hookType": "Bold claim",
+      "predictedScore": 91,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c1-b",
+      "clipId": "clip-1",
+      "text": "If it isn’t running for a real user on Friday, it’s a science project.",
+      "hookType": "Bold claim",
+      "predictedScore": 84,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c1-c",
+      "clipId": "clip-1",
+      "text": "We deleted our demo environment. Best decision we made.",
+      "hookType": "Bold claim",
+      "predictedScore": 76,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c2-a",
+      "clipId": "clip-2",
+      "text": "Your retry loop is lying to you.",
+      "hookType": "Contrarian",
+      "predictedScore": 88,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c2-b",
+      "clipId": "clip-2",
+      "text": "Retries aren’t resilience. They’re failing slower.",
+      "hookType": "Contrarian",
+      "predictedScore": 82,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c2-c",
+      "clipId": "clip-2",
+      "text": "We paged ourselves at 3am because of a retry loop.",
+      "hookType": "Contrarian",
+      "predictedScore": 73,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c3-a",
+      "clipId": "clip-3",
+      "text": "Our full eval run takes four minutes.",
+      "hookType": "Number / result",
+      "predictedScore": 89,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c3-b",
+      "clipId": "clip-3",
+      "text": "If your eval takes an hour, nobody runs it.",
+      "hookType": "Number / result",
+      "predictedScore": 80,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c3-c",
+      "clipId": "clip-3",
+      "text": "Shipping on vibes is a choice. We stopped.",
+      "hookType": "Number / result",
+      "predictedScore": 71,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c4-a",
+      "clipId": "clip-4",
+      "text": "What if you charged for the ticket, not the tokens?",
+      "hookType": "Question",
+      "predictedScore": 85,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c4-b",
+      "clipId": "clip-4",
+      "text": "Nobody cares about your token bill.",
+      "hookType": "Question",
+      "predictedScore": 79,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c4-c",
+      "clipId": "clip-4",
+      "text": "We repriced everything around outcomes.",
+      "hookType": "Question",
+      "predictedScore": 72,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c5-a",
+      "clipId": "clip-5",
+      "text": "Our intro track got claimed on clip three.",
+      "hookType": "Story open",
+      "predictedScore": 83,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c5-b",
+      "clipId": "clip-5",
+      "text": "Three clips in, our own music got flagged.",
+      "hookType": "Story open",
+      "predictedScore": 81,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c5-c",
+      "clipId": "clip-5",
+      "text": "We almost shipped music we didn’t own.",
+      "hookType": "Story open",
+      "predictedScore": 74,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c6-a",
+      "clipId": "clip-6",
+      "text": "Logs are the product. The model is a black box.",
+      "hookType": "Bold claim",
+      "predictedScore": 86,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c6-b",
+      "clipId": "clip-6",
+      "text": "Half your ‘AI problems’ are ordinary bugs.",
+      "hookType": "Bold claim",
+      "predictedScore": 78,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c6-c",
+      "clipId": "clip-6",
+      "text": "Fix one log line, fix half the incidents.",
+      "hookType": "Bold claim",
+      "predictedScore": 75,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c7-a",
+      "clipId": "clip-7",
+      "text": "At 10,000 users, the model won’t break first.",
+      "hookType": "Mistake warning",
+      "predictedScore": 87,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c7-b",
+      "clipId": "clip-7",
+      "text": "It’s the boring queue that breaks.",
+      "hookType": "Mistake warning",
+      "predictedScore": 80,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c7-c",
+      "clipId": "clip-7",
+      "text": "The demo was fast. Production wasn’t.",
+      "hookType": "Mistake warning",
+      "predictedScore": 73,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c8-a",
+      "clipId": "clip-8",
+      "text": "Hire for judgement, not prompt tricks.",
+      "hookType": "Question",
+      "predictedScore": 84,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c8-b",
+      "clipId": "clip-8",
+      "text": "The prompt wizard who can’t debug? Pass.",
+      "hookType": "Question",
+      "predictedScore": 79,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "c8-c",
+      "clipId": "clip-8",
+      "text": "What do you hire for when AI writes the code?",
+      "hookType": "Question",
+      "predictedScore": 76,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-1-a",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "text": "Delete the deploy button. Half your incidents retire with it.",
+      "hookType": "Bold claim",
+      "predictedScore": 90,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-1-b",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "text": "Nobody should deploy from a laptop.",
+      "hookType": "Bold claim",
+      "predictedScore": 82,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-1-c",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "text": "We removed the button. Incidents dropped by Friday.",
+      "hookType": "Bold claim",
+      "predictedScore": 74,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-2-a",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "text": "Your monolith isn't slow. Your queries are.",
+      "hookType": "Contrarian",
+      "predictedScore": 87,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-2-b",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "text": "The monolith is innocent. The query plan is guilty.",
+      "hookType": "Contrarian",
+      "predictedScore": 79,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-2-c",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "text": "One unindexed query caused 90% of our latency.",
+      "hookType": "Contrarian",
+      "predictedScore": 71,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-3-a",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "text": "We migrated forty services. Nobody noticed.",
+      "hookType": "Story open",
+      "predictedScore": 84,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-3-b",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "text": "Ship the seams first, rewrites second.",
+      "hookType": "Story open",
+      "predictedScore": 76,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-3-c",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "text": "Forty services, zero downtime, zero drama.",
+      "hookType": "Story open",
+      "predictedScore": 68,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-4-a",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "text": "What does a rollback actually cost?",
+      "hookType": "Question",
+      "predictedScore": 80,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-4-b",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "text": "You budgeted for the deploy, not the rollback.",
+      "hookType": "Question",
+      "predictedScore": 72,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-4-c",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "text": "The rollback is the deploy you run at 3am.",
+      "hookType": "Question",
+      "predictedScore": 64,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-5-a",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "text": "Observability is a habit, not a purchase.",
+      "hookType": "Bold claim",
+      "predictedScore": 77,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-5-b",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "text": "We bought three tools before one useful dashboard.",
+      "hookType": "Bold claim",
+      "predictedScore": 69,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-5-c",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "text": "The habit was the missing technology.",
+      "hookType": "Bold claim",
+      "predictedScore": 62,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-6-a",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "text": "Curiosity pages better than credentials.",
+      "hookType": "Question",
+      "predictedScore": 73,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-6-b",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "text": "Hire the person who reads logs at midnight.",
+      "hookType": "Question",
+      "predictedScore": 65,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-quiet-migration-23-clip-6-c",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "text": "Ten certifications vs one curious engineer.",
+      "hookType": "Question",
+      "predictedScore": 62,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-1-a",
+      "clipId": "proj-pricing-ai-25-clip-1",
+      "text": "Nobody reads your pricing page.",
+      "hookType": "Bold claim",
+      "predictedScore": 91,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-1-b",
+      "clipId": "proj-pricing-ai-25-clip-1",
+      "text": "Design for the scan, not the read.",
+      "hookType": "Bold claim",
+      "predictedScore": 83,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-1-c",
+      "clipId": "proj-pricing-ai-25-clip-1",
+      "text": "They're looking for the least scary number.",
+      "hookType": "Bold claim",
+      "predictedScore": 75,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-2-a",
+      "clipId": "proj-pricing-ai-25-clip-2",
+      "text": "Tokens are your cost, not their price.",
+      "hookType": "Contrarian",
+      "predictedScore": 88,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-2-b",
+      "clipId": "proj-pricing-ai-25-clip-2",
+      "text": "You've published your grocery list.",
+      "hookType": "Contrarian",
+      "predictedScore": 80,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-2-c",
+      "clipId": "proj-pricing-ai-25-clip-2",
+      "text": "Stop pricing by the token.",
+      "hookType": "Contrarian",
+      "predictedScore": 72,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-3-a",
+      "clipId": "proj-pricing-ai-25-clip-3",
+      "text": "Free is a positioning decision.",
+      "hookType": "Mistake warning",
+      "predictedScore": 85,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-3-b",
+      "clipId": "proj-pricing-ai-25-clip-3",
+      "text": "The $0 tier exists to anchor the middle.",
+      "hookType": "Mistake warning",
+      "predictedScore": 77,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-3-c",
+      "clipId": "proj-pricing-ai-25-clip-3",
+      "text": "We priced free to make $19 look obvious.",
+      "hookType": "Mistake warning",
+      "predictedScore": 69,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-4-a",
+      "clipId": "proj-pricing-ai-25-clip-4",
+      "text": "Your competitor's price is a gift.",
+      "hookType": "Question",
+      "predictedScore": 82,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-4-b",
+      "clipId": "proj-pricing-ai-25-clip-4",
+      "text": "Undercut the confusion, not the price.",
+      "hookType": "Question",
+      "predictedScore": 74,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-4-c",
+      "clipId": "proj-pricing-ai-25-clip-4",
+      "text": "They did your market research in public.",
+      "hookType": "Question",
+      "predictedScore": 66,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-5-a",
+      "clipId": "proj-pricing-ai-25-clip-5",
+      "text": "Our jingle was someone else's song.",
+      "hookType": "Story open",
+      "predictedScore": 78,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-5-b",
+      "clipId": "proj-pricing-ai-25-clip-5",
+      "text": "Four seconds. Long enough for a claim.",
+      "hookType": "Story open",
+      "predictedScore": 70,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-5-c",
+      "clipId": "proj-pricing-ai-25-clip-5",
+      "text": "We almost shipped music we didn't own.",
+      "hookType": "Story open",
+      "predictedScore": 62,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-6-a",
+      "clipId": "proj-pricing-ai-25-clip-6",
+      "text": "Discounts are interest payments.",
+      "hookType": "Bold claim",
+      "predictedScore": 75,
+      "chosen": true,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-6-b",
+      "clipId": "proj-pricing-ai-25-clip-6",
+      "text": "Fix the belief, not the invoice.",
+      "hookType": "Bold claim",
+      "predictedScore": 67,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    },
+    {
+      "id": "proj-pricing-ai-25-clip-6-c",
+      "clipId": "proj-pricing-ai-25-clip-6",
+      "text": "Every discount says: we didn't believe our price.",
+      "hookType": "Bold claim",
+      "predictedScore": 62,
+      "chosen": false,
+      "sourceSegmentRefs": []
+    }
+  ],
+  "predictionLogs": [
+    {
+      "id": "pred-eb726a12",
+      "clipId": "clip-1",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-c03d7bd8",
+      "clipId": "clip-2",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-a8b9fb62",
+      "clipId": "clip-3",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-af56f742",
+      "clipId": "clip-4",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-200304ea",
+      "clipId": "clip-5",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-4de8cdcf",
+      "clipId": "clip-6",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-c289312e",
+      "clipId": "clip-7",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-34c4ed4a",
+      "clipId": "clip-8",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-3f81fc67",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-7161b40f",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-13521ddb",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-21cf2290",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-8da5d574",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-017f790d",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-5fae1938",
+      "clipId": "proj-pricing-ai-25-clip-1",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-7fb52db0",
+      "clipId": "proj-pricing-ai-25-clip-2",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-802ef880",
+      "clipId": "proj-pricing-ai-25-clip-3",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-776b515d",
+      "clipId": "proj-pricing-ai-25-clip-4",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-3d0764ef",
+      "clipId": "proj-pricing-ai-25-clip-5",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    },
+    {
+      "id": "pred-a68c3a9b",
+      "clipId": "proj-pricing-ai-25-clip-6",
+      "rubricVersion": "v1.0-expert",
+      "weights": {
+        "hookStrength": 0.25,
+        "standaloneComprehension": 0.2,
+        "informationDensity": 0.2,
+        "emotionalEnergy": 0.15,
+        "completeness": 0.1,
+        "topicDiversity": 0.1
+      },
+      "loggedAt": "2026-12-29T17:01:11.286Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-f65f4024",
+      "clipId": "clip-1",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-1",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "The deploy is the demo",
+      "hookVariantId": "c1-a"
+    },
+    {
+      "id": "post-afc17431",
+      "clipId": "clip-2",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-2",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Your retry loop is lying to you",
+      "hookVariantId": "c2-a"
+    },
+    {
+      "id": "post-af1eff55",
+      "clipId": "clip-3",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-3",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "The 4-minute eval harness",
+      "hookVariantId": "c3-a"
+    },
+    {
+      "id": "post-95bd91cf",
+      "clipId": "clip-4",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-4",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Price the outcome, not the token",
+      "hookVariantId": "c4-a"
+    },
+    {
+      "id": "post-f27ef766",
+      "clipId": "clip-5",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-5",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "The intro music we almost shipped",
+      "hookVariantId": "c5-a"
+    },
+    {
+      "id": "post-a94ec8bc",
+      "clipId": "clip-6",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-6",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Logs are the product",
+      "hookVariantId": "c6-a"
+    },
+    {
+      "id": "post-a89a4227",
+      "clipId": "clip-7",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-7",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "What breaks first at 10,000 users",
+      "hookVariantId": "c7-a"
+    },
+    {
+      "id": "post-aed44a09",
+      "clipId": "clip-8",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-clip-8",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Hire for judgement, not prompts",
+      "hookVariantId": "c8-a"
+    },
+    {
+      "id": "post-f94e5c85",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-1",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Delete the deploy button",
+      "hookVariantId": "proj-quiet-migration-23-clip-1-a"
+    },
+    {
+      "id": "post-88e5a7e4",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-2",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Your monolith isn't slow — your queries are",
+      "hookVariantId": "proj-quiet-migration-23-clip-2-a"
+    },
+    {
+      "id": "post-696d9ab9",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-3",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "The migration nobody noticed",
+      "hookVariantId": "proj-quiet-migration-23-clip-3-a"
+    },
+    {
+      "id": "post-578fc56e",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-4",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "What does a rollback actually cost?",
+      "hookVariantId": "proj-quiet-migration-23-clip-4-a"
+    },
+    {
+      "id": "post-3f24c3fd",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-5",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Observability is a habit, not a purchase",
+      "hookVariantId": "proj-quiet-migration-23-clip-5-a"
+    },
+    {
+      "id": "post-f7476f8c",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "platform": "youtube-shorts",
+      "externalPostId": "sample-proj-quiet-migration-23-clip-6",
+      "publishedAt": "2026-12-29T17:01:11.286Z",
+      "title": "Hire the person who reads logs at midnight",
+      "hookVariantId": "proj-quiet-migration-23-clip-6-a"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap-d632400c",
+      "postId": "post-f65f4024",
+      "clipId": "clip-1",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 48200,
+      "avgViewDurationSec": 31,
+      "retentionPct": 74,
+      "likes": 3100,
+      "commentsCount": 214,
+      "shares": 97,
+      "subsGained": 38,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-21307dff",
+      "postId": "post-afc17431",
+      "clipId": "clip-2",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 46246,
+      "avgViewDurationSec": 39,
+      "retentionPct": 71,
+      "likes": 2974,
+      "commentsCount": 205,
+      "shares": 93,
+      "subsGained": 36,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-f7f9e98b",
+      "postId": "post-af1eff55",
+      "clipId": "clip-3",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 37127,
+      "avgViewDurationSec": 27,
+      "retentionPct": 57,
+      "likes": 2388,
+      "commentsCount": 165,
+      "shares": 75,
+      "subsGained": 29,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-0b39b486",
+      "postId": "post-95bd91cf",
+      "clipId": "clip-4",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 42338,
+      "avgViewDurationSec": 24,
+      "retentionPct": 65,
+      "likes": 2723,
+      "commentsCount": 188,
+      "shares": 85,
+      "subsGained": 33,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-4cf31617",
+      "postId": "post-f27ef766",
+      "clipId": "clip-5",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 39732,
+      "avgViewDurationSec": 20,
+      "retentionPct": 61,
+      "likes": 2555,
+      "commentsCount": 176,
+      "shares": 80,
+      "subsGained": 31,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-52e7b8e8",
+      "postId": "post-a94ec8bc",
+      "clipId": "clip-6",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 35173,
+      "avgViewDurationSec": 28,
+      "retentionPct": 54,
+      "likes": 2262,
+      "commentsCount": 156,
+      "shares": 71,
+      "subsGained": 28,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-48626a98",
+      "postId": "post-a89a4227",
+      "clipId": "clip-7",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 35824,
+      "avgViewDurationSec": 24,
+      "retentionPct": 55,
+      "likes": 2304,
+      "commentsCount": 159,
+      "shares": 72,
+      "subsGained": 28,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-6b8d6b40",
+      "postId": "post-aed44a09",
+      "clipId": "clip-8",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 31265,
+      "avgViewDurationSec": 19,
+      "retentionPct": 48,
+      "likes": 2011,
+      "commentsCount": 139,
+      "shares": 63,
+      "subsGained": 25,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-65790d5b",
+      "postId": "post-f94e5c85",
+      "clipId": "proj-quiet-migration-23-clip-1",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 46897,
+      "avgViewDurationSec": 30,
+      "retentionPct": 72,
+      "likes": 3016,
+      "commentsCount": 208,
+      "shares": 94,
+      "subsGained": 37,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-6fe7000c",
+      "postId": "post-88e5a7e4",
+      "clipId": "proj-quiet-migration-23-clip-2",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 42989,
+      "avgViewDurationSec": 34,
+      "retentionPct": 66,
+      "likes": 2765,
+      "commentsCount": 191,
+      "shares": 87,
+      "subsGained": 34,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-79ad77ad",
+      "postId": "post-696d9ab9",
+      "clipId": "proj-quiet-migration-23-clip-3",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 43641,
+      "avgViewDurationSec": 31,
+      "retentionPct": 67,
+      "likes": 2807,
+      "commentsCount": 194,
+      "shares": 88,
+      "subsGained": 34,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-8b2d402c",
+      "postId": "post-578fc56e",
+      "clipId": "proj-quiet-migration-23-clip-4",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 39081,
+      "avgViewDurationSec": 23,
+      "retentionPct": 60,
+      "likes": 2514,
+      "commentsCount": 174,
+      "shares": 79,
+      "subsGained": 31,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-41cd59c9",
+      "postId": "post-3f24c3fd",
+      "clipId": "proj-quiet-migration-23-clip-5",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 35824,
+      "avgViewDurationSec": 27,
+      "retentionPct": 55,
+      "likes": 2304,
+      "commentsCount": 159,
+      "shares": 72,
+      "subsGained": 28,
+      "note": "Sample first-week results (seeded)."
+    },
+    {
+      "id": "snap-dcbb861e",
+      "postId": "post-f7476f8c",
+      "clipId": "proj-quiet-migration-23-clip-6",
+      "workspaceId": "ws-demo-sample",
+      "capturedAt": "2026-12-29T17:01:11.286Z",
+      "source": "sample",
+      "views": 35173,
+      "avgViewDurationSec": 24,
+      "retentionPct": 54,
+      "likes": 2262,
+      "commentsCount": 156,
+      "shares": 71,
+      "subsGained": 28,
+      "note": "Sample first-week results (seeded)."
+    }
+  ],
+  "audit": [
+    {
+      "id": "aud-732f34e8",
+      "workspaceId": "ws-demo-sample",
+      "actor": "system",
+      "action": "seed",
+      "entityType": "workspace",
+      "entityId": "ws-demo-sample",
+      "detail": "Sample ledger seeded from demo dataset (Ep.23–25).",
+      "createdAt": "2026-12-29T17:01:11.288Z"
+    }
+  ],
+  "jobs": [],
+  "scripts": [],
+  "trends": []
+}

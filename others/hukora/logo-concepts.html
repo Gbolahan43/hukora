@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — Logo Concepts</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #0f0f12; color: #f5f5f7; padding: 40px 24px 60px; }
+  header { max-width: 960px; margin: 0 auto 32px; text-align: center; }
+  header h1 { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  header h1 .accent { color: #8b5cf6; }
+  header p { color: #a1a1aa; margin-top: 8px; font-size: 16px; }
+  .grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: #17171c; border: 1px solid #26262e; border-radius: 20px; padding: 36px 28px 28px; }
+  .card.light { background: #f7f7f5; color: #141416; border-color: #e5e5e0; }
+  .stage { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 130px; }
+  .wordmark { font-size: 52px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .wordmark.small { font-size: 44px; }
+  .name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 26px; }
+  .name .num { color: #8b5cf6; }
+  .card.light .name .num { color: #f0441e; }
+  .desc { color: #a1a1aa; font-size: 14px; line-height: 1.55; margin-top: 8px; }
+  .card.light .desc { color: #5c5c60; }
+  .tag { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: #8b5cf6; color: #fff; }
+  .card.light .tag { background: #141416; }
+  /* Play-O wordmark */
+  .o-ring { display: inline-flex; align-items: center; justify-content: center; width: 0.74em; height: 0.74em; border: 0.13em solid #141416; border-radius: 50%; vertical-align: -0.06em; margin: 0 0.02em; }
+  .o-ring::after { content: ""; width: 0; height: 0; border-left: 0.3em solid #f0441e; border-top: 0.17em solid transparent; border-bottom: 0.17em solid transparent; margin-left: 0.06em; }
+  .o-ring-grad { border-color: #8b5cf6; }
+  footer { max-width: 960px; margin: 28px auto 0; text-align: center; color: #71717a; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>hukora<span class="accent">.</span></h1>
+  <p>Logo concepts &nbsp;·&nbsp; hukora.app &nbsp;·&nbsp; &ldquo;One long video. A week of Shorts that learn.&rdquo;</p>
+</header>
+
+<div class="grid">
+
+  <!-- CONCEPT 1 -->
+  <div class="card">
+    <div class="stage">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="96" height="96" rx="26" fill="url(#g1)"/>
+        <rect x="30" y="27" width="10" height="46" rx="5" fill="#fff"/>
+        <rect x="60" y="27" width="10" height="46" rx="5" fill="#fff"/>
+        <rect x="30" y="45" width="40" height="10" rx="5" fill="#fff"/>
+        <path d="M78 24 A30 30 0 0 1 88 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="88,52 79,50 85,42" fill="#fff"/>
+      </svg>
+      <div class="wordmark">hukora</div>
+    </div>
+    <div class="name"><span class="num">01</span> — The Loop H</div>
+    <p class="desc">Bold <b>H</b> on a violet→cyan gradient, with a loop arrow sweeping off the top-right — hook + learning loop in one mark. Best as an app icon and social avatar.</p>
+    <span class="tag">Recommended</span>
+  </div>
+
+  <!-- CONCEPT 2 -->
+  <div class="card light">
+    <div class="stage">
+      <div class="wordmark">huk<span class="o-ring"></span>ra</div>
+    </div>
+    <div class="name"><span class="num">02</span> — The Play O</div>
+    <p class="desc">The &ldquo;o&rdquo; in hukora becomes a play button — video is understood instantly, in pure black type. Minimal, confident, works at any size.</p>
+    <span class="tag">Strongest wordmark</span>
+  </div>
+
+  <!-- CONCEPT 3 -->
+  <div class="card">
+    <div class="stage">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <rect x="2" y="2" width="96" height="96" rx="26" fill="#141416"/>
+        <rect x="30" y="26" width="10" height="48" rx="5" fill="#fff"/>
+        <rect x="60" y="26" width="10" height="48" rx="5" fill="#fff"/>
+        <polygon points="30,48 70,40 70,52 30,60" fill="#facc15"/>
+        <circle cx="74" cy="24" r="5" fill="#ef4444"/>
+      </svg>
+      <div class="wordmark">hukora</div>
+    </div>
+    <div class="name"><span class="num">03</span> — The Cut H</div>
+    <p class="desc">Dark, editor-style mark: the H&rsquo;s crossbar is a slanted <b>cut</b> in yellow, with a recording dot. Speaks directly to editors and creators.</p>
+  </div>
+
+  <!-- CONCEPT 4 -->
+  <div class="card light">
+    <div class="stage">
+      <div>
+        <div class="wordmark small">hukora</div>
+        <svg width="200" height="26" viewBox="0 0 200 26" style="display:block; margin-top:2px;">
+          <defs>
+            <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <path d="M6 6 C60 24, 140 24, 188 8" fill="none" stroke="url(#g4)" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="188,8 178,4 182,15" fill="#06b6d4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="name"><span class="num">04</span> — The Loop Underline</div>
+    <p class="desc">Clean type-only logo with a gradient loop-arrow underline — &ldquo;every week, it loops back smarter.&rdquo; Friendly and SaaS-like.</p>
+  </div>
+
+</div>
+
+<footer>Reply with a number (01–04) — or mix: e.g. &ldquo;Concept 1 icon + Concept 2 wordmark&rdquo; — and I&rsquo;ll refine it.</footer>
+
+</body>
+</html>

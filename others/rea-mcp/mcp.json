@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "/home/user/node24/bin/npx",
+      "args": ["-y", "rea-agents@7.2.0", "mcp"],
+      "env": {
+        "XDG_CONFIG_HOME": "/home/user/rea-mcp/.config",
+        "PATH": "/home/user/node24/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}

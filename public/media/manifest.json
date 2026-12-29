@@ -1,0 +1,169 @@
+{
+  "grade": "warm, slightly desaturated, deep blacks",
+  "clips": [
+    {
+      "id": "clip-01",
+      "video": "/media/clip-01.mp4",
+      "poster": "/media/clip-01.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "52184",
+        "title": "A mature beautiful woman talking lively to the microphone in a podcast setting",
+        "url": "https://mixkit.co/free-stock-video/a-mature-beautiful-woman-talking-lively-to-the-microphone-in-52184/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-02",
+      "video": "/media/clip-02.mp4",
+      "poster": "/media/clip-02.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "2957",
+        "title": "Female broadcaster speaking to the microphone",
+        "url": "https://mixkit.co/free-stock-video/female-broadcaster-speaking-to-the-microphone-2957/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-03",
+      "video": "/media/clip-03.mp4",
+      "poster": "/media/clip-03.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "2960",
+        "title": "Bearded announcer, close up",
+        "url": "https://mixkit.co/free-stock-video/bearded-announcer-close-up-2960/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-04",
+      "video": "/media/clip-04.mp4",
+      "poster": "/media/clip-04.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "52196",
+        "title": "A mature Black woman smiling and laughing with joy in front of a podcast microphone",
+        "url": "https://mixkit.co/free-stock-video/a-mature-black-woman-smiling-and-laughing-with-joy-in-52196/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-05",
+      "video": "/media/clip-05.mp4",
+      "poster": "/media/clip-05.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "44050",
+        "title": "Recording a video podcast",
+        "url": "https://mixkit.co/free-stock-video/recording-a-video-podcast-44050/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-06",
+      "video": "/media/clip-06.mp4",
+      "poster": "/media/clip-06.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "41272",
+        "title": "Youtuber vlogging in his studio",
+        "url": "https://mixkit.co/free-stock-video/youtuber-vlogging-in-his-studio-41272/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-07",
+      "video": "/media/clip-07.mp4",
+      "poster": "/media/clip-07.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "52181",
+        "title": "Three women in their thirties talking on a podcast",
+        "url": "https://mixkit.co/free-stock-video/three-women-in-their-thirties-talking-on-a-podcast-52181/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    },
+    {
+      "id": "clip-08",
+      "video": "/media/clip-08.mp4",
+      "poster": "/media/clip-08.webp",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 8,
+      "source": {
+        "provider": "Mixkit",
+        "id": "44048",
+        "title": "Man chatting in a studio for a podcast",
+        "url": "https://mixkit.co/free-stock-video/man-chatting-in-a-studio-for-a-podcast-44048/",
+        "license": "Mixkit Stock Video Free License"
+      },
+      "treatment": "Cropped to 9:16, trimmed to 8s, muted; one warm grade (slightly desaturated, deep blacks)."
+    }
+  ],
+  "assets": [
+    {
+      "id": "episode",
+      "file": "/media/episode.webp",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "provider": "Mixkit",
+        "id": "2948",
+        "title": "People recording a podcast in a studio",
+        "url": "https://mixkit.co/free-stock-video/people-recording-a-podcast-in-a-studio-2948/",
+        "license": "Mixkit Stock Video Free License"
+      }
+    },
+    {
+      "id": "dfy",
+      "file": "/media/dfy.webp",
+      "width": 1600,
+      "height": 2000,
+      "source": {
+        "provider": "Mixkit",
+        "id": "44047",
+        "title": "Close shot of an audio console",
+        "url": "https://mixkit.co/free-stock-video/close-shot-of-an-audio-console-44047/",
+        "license": "Mixkit Stock Video Free License"
+      }
+    },
+    {
+      "id": "audio-demo",
+      "files": [
+        "/media/audio-before.mp4",
+        "/media/audio-after.mp4"
+      ],
+      "note": "Video from clip-02 source (Mixkit 2957). Stock source has no audio track, so the spoken line is a synthesized demonstration voice (Piper en_US-lessac-medium) with added room hiss for 'before' and cleanup for 'after'. Labelled as demonstration audio in the UI."
+    }
+  ]
+}

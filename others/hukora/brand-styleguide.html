@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — Brand Styleguide v1.0</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Poppins", -apple-system, "Segoe UI", Arial, sans-serif; background: #101014; color: #f5f5f7; padding: 44px 24px 70px; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header.hero { text-align: center; padding-bottom: 34px; border-bottom: 1px solid #26262e; margin-bottom: 14px; }
+  header.hero .mark { display:inline-block; margin-bottom: 18px; }
+  header.hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; }
+  header.hero p { color: #a1a1aa; margin-top: 10px; font-size: 16px; }
+  header.hero .meta { color: #71717a; font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; margin-top: 16px; }
+  section { padding: 34px 0 8px; }
+  h2 { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ff3b1f; margin-bottom: 8px; }
+  h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 10px; }
+  p.body { color: #b9b9c0; font-size: 15px; line-height: 1.65; max-width: 720px; }
+  .card { background: #17171c; border: 1px solid #26262e; border-radius: 18px; padding: 28px; margin-top: 18px; }
+  .card.light { background: #f8f8f6; color: #131315; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .card .small { color: #8e8e96; font-size: 13.5px; line-height: 1.55; }
+  .card.light .small { color: #5c5c60; }
+  .stage { display: flex; align-items: center; justify-content: center; padding: 18px 0 8px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .label .n { color: #ff3b1f; }
+  /* wordmark component */
+  .wm { font-weight: 800; letter-spacing: -0.045em; line-height: 1; display: inline-flex; align-items: baseline; }
+  .o { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 0.705em; height: 0.705em; border-radius: 50%; border: 0.118em solid currentColor; margin: 0 0.015em; transform: translateY(-0.015em); flex: none; }
+  .o svg { width: 40%; height: 40%; margin-left: 9%; display: block; }
+  /* pillars */
+  .pillar { text-align: left; }
+  .pillar .big { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .pillar .big span { color: #ff3b1f; }
+  /* personality sliders */
+  .slider { margin-top: 14px; }
+  .slider .ends { display: flex; justify-content: space-between; font-size: 12.5px; color: #8e8e96; margin-bottom: 6px; }
+  .slider .ends b { color: #fff; }
+  .bar { height: 6px; border-radius: 3px; background: #26262e; position: relative; }
+  .bar::after { content: ""; position: absolute; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff3b1f; }
+  /* swatches */
+  .swatch { border-radius: 14px; overflow: hidden; border: 1px solid #26262e; }
+  .swatch .chip { height: 84px; }
+  .swatch .info { padding: 12px 14px; background: #17171c; }
+  .swatch .info b { display: block; font-size: 13.5px; }
+  .swatch .info span { font-size: 12px; color: #8e8e96; }
+  .ratiobar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin-top: 16px; border: 1px solid #26262e; }
+  .ratiobar div { display:flex; align-items:center; justify-content:center; font-size: 12px; font-weight: 700; }
+  /* donts */
+  .dont { position: relative; overflow: hidden; }
+  .dont .x { position: absolute; top: 10px; right: 12px; width: 24px; height: 24px; border-radius: 50%; background: #ef4444; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .gradtext { background: linear-gradient(90deg,#7c3aed,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* clearspace */
+  .clearspace { border: 2px dashed #ff3b1f; border-radius: 12px; padding: 34px 44px; position: relative; display: inline-block; }
+  .clearspace .xlab { position: absolute; font-size: 12px; font-weight: 700; color: #ff3b1f; }
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #8e8e96; padding: 10px 12px; border-bottom: 1px solid #2c2c34; }
+  td { padding: 11px 12px; border-bottom: 1px solid #22222a; color: #d4d4d8; line-height: 1.5; }
+  td b { color: #fff; }
+  .say { color: #34d399 !important; font-weight: 700; }
+  .dontsay { color: #f87171 !important; font-weight: 700; }
+  /* type specimen */
+  .spec-aa { font-size: 84px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+  .fakeclip { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(135deg,#2b2b33,#131315 60%); overflow: hidden; }
+  .fakeclip .cap { position:absolute; left:0; right:0; bottom:36%; text-align:center; font-weight:800; color:#ffffff26; font-size:24px; letter-spacing:-.5px; }
+  .fakeclip .mark { position:absolute; right:16px; bottom:14px; }
+  .socialcard { background: #131315; border-radius: 14px; padding: 26px 28px; color: #fff; }
+  .socialcard .hook { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+  .socialcard .hook span { box-shadow: inset 0 -0.32em 0 #ff3b1f; }
+  .socialcard .foot { display:flex; justify-content:space-between; align-items:center; margin-top: 22px; color: #a1a1aa; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .checklist li { list-style: none; padding: 9px 0 9px 30px; position: relative; color: #d4d4d8; font-size: 14.5px; border-top: 1px solid #22222a; line-height: 1.5; }
+  .checklist li:first-child { border-top: none; }
+  .checklist li::before { content: "☐"; position: absolute; left: 2px; color: #ff3b1f; font-weight: 800; }
+  .checklist b { color: #fff; }
+  footer { text-align: center; color: #71717a; font-size: 13.5px; margin-top: 44px; line-height: 1.7; }
+  @media (max-width: 820px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="mark">
+    <svg width="92" height="92" viewBox="0 0 100 100">
+      <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+      <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+      <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <h1><span class="wm" style="font-size:56px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></h1>
+  <p>One long video. A week of Shorts that learn.</p>
+  <div class="meta">Brand Styleguide · v1.0 · hukora.app</div>
+</header>
+
+<!-- ============ 01 ESSENCE ============ -->
+<section>
+  <h2>01 · Brand essence</h2>
+  <h3>Upload one podcast. Get a week of Shorts — sharper every week.</h3>
+  <p class="body">Hukora turns one long video into a week of ready-to-post Shorts with hooks written in the speaker's own words, audio cleaned and risks flagged. Then it learns from the results: predicted vs. actual retention, where viewers leave, and what the comments ask — so next week's picks are smarter. We sell <b style="color:#fff">accountability</b>, not automation.</p>
+
+  <div class="grid3">
+    <div class="card pillar">
+      <div class="big">Clip<span>.</span></div>
+      <h4 style="margin-top:8px">Find the moment</h4>
+      <p class="small">Ranked vertical clips with captions, reframed for the feed. The clipper is the core product — everything else improves a clip or chooses the next one.</p>
+    </div>
+    <div class="card pillar">
+      <div class="big">Hook<span>.</span></div>
+      <h4 style="margin-top:8px">Win the first seconds</h4>
+      <p class="small">Opening lines drawn from the speaker's own words, several versions per clip. Viewers swipe past in seconds — the hook is where clips live or die.</p>
+    </div>
+    <div class="card pillar">
+      <div class="big">Learn<span>.</span></div>
+      <h4 style="margin-top:8px">Prove it, then improve it</h4>
+      <p class="small">Every clip's transcript, hook, length and real results are saved. Retention drop-offs and comment topics feed the next recording. That history is the moat.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="label">Audience first</div>
+      <p class="small" style="margin-top:10px; font-size:15px; color:#d4d4d8; line-height:1.65">AI &amp; software podcasters, tutorial creators and webinar hosts — people who record long-form talking content weekly and judge quality by retention, not vanity metrics.</p>
+      <p class="small" style="margin-top:10px">Launch format: talking-head and two-person podcasts. Screen recordings follow.</p>
+    </div>
+    <div class="card">
+      <div class="label">Personality</div>
+      <div class="slider">
+        <div class="ends"><b>Direct</b><span>Playful</span></div>
+        <div class="bar" style="--x:22%"></div>
+      </div>
+      <div class="slider">
+        <div class="ends"><span>Hype</span><b>Proof-first</b></div>
+        <div class="bar"></div>
+      </div>
+      <div class="slider">
+        <div class="ends"><b>Creator-first</b><span>Tech-first</span></div>
+        <div class="bar" style="--x:16%"></div>
+      </div>
+      <p class="small" style="margin-top:14px" id="slidetext">Markers show where Hukora sits: straight-talking, evidence-led, on the creator's side of the camera.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 LOGO ============ -->
+<section>
+  <h2>02 · Logo system</h2>
+  <h3>Two assets. One family.</h3>
+  <p class="body">The <b style="color:#fff">R1 wordmark</b> is the primary logo — black type, the "o" is a ring carrying the orange-red play. The <b style="color:#fff">A Play-O tile</b> is the standalone mark for icons, avatars and favicons. Both share the same ring geometry and the same single accent colour.</p>
+
+  <div class="card light">
+    <div class="stage">
+      <span class="wm" style="font-size:84px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+    </div>
+    <div class="label" style="text-align:center; margin-top:10px">Primary wordmark — R1 (on light)</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="stage">
+        <span class="wm" style="font-size:64px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div class="label" style="text-align:center">Reversed (on dark)</div>
+      <p class="small" style="text-align:center; margin-top:8px">White type on Ink. Play stays orange-red.</p>
+    </div>
+    <div class="card">
+      <div class="stage">
+        <svg width="110" height="110" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="label" style="text-align:center">Standalone mark — A (Play-O tile)</div>
+      <p class="small" style="text-align:center; margin-top:8px">App icon, avatar, favicon, sticker. Used without the wordmark.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stage" style="gap:44px; flex-wrap:wrap">
+      <div style="display:flex; align-items:center; gap:16px">
+        <svg width="64" height="64" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <span class="wm" style="font-size:46px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div style="text-align:center">
+        <svg width="64" height="64" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div><span class="wm" style="font-size:30px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></div>
+      </div>
+    </div>
+    <div class="label" style="text-align:center">Lockups — horizontal (default) and stacked</div>
+  </div>
+</section>
+
+<!-- ============ 03 RULES ============ -->
+<section>
+  <h2>03 · Logo rules</h2>
+  <h3>Clear space &amp; minimum size</h3>
+  <div class="grid2">
+    <div class="card light" style="text-align:center">
+      <div class="clearspace">
+        <span class="xlab" style="top:8px; left:12px">x</span>
+        <span class="xlab" style="bottom:8px; right:12px">x</span>
+        <span class="wm" style="font-size:56px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <p class="small" style="margin-top:16px"><b>Clear space = x</b> on all sides, where x = height of the "o" ring. Nothing enters this zone — no text, edges or other logos.</p>
+    </div>
+    <div class="card">
+      <h4>Minimum sizes</h4>
+      <table style="margin-top:6px">
+        <tr><th>Asset</th><th>Min digital</th><th>Min print</th></tr>
+        <tr><td><b>Wordmark</b></td><td>110 px wide</td><td>30 mm wide</td></tr>
+        <tr><td><b>Play-O tile</b></td><td>16 px (favicon)</td><td>8 mm</td></tr>
+        <tr><td><b>Lockup</b></td><td>150 px wide</td><td>40 mm wide</td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">Below 110 px, use the Play-O tile alone. At 16 px the tile has no border stroke — ring + play only.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:36px">Never do this</h3>
+  <div class="grid4">
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage"><span class="wm" style="font-size:40px; transform: scaleX(1.45)">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></div>
+      <p class="small" style="text-align:center">Don't stretch or condense</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage"><span class="wm" style="font-size:40px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#2563eb" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></div>
+      <p class="small" style="text-align:center">Don't recolour the play</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage">
+        <svg width="76" height="76" viewBox="0 0 100 100" style="transform: rotate(-14deg)">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="small" style="text-align:center">Don't rotate the mark</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage"><span class="wm gradtext" style="font-size:40px">hukora</span></div>
+      <p class="small" style="text-align:center">No gradient letters</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage"><span class="wm" style="font-size:40px; filter: drop-shadow(4px 5px 3px rgba(255,59,31,.75))">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></div>
+      <p class="small" style="text-align:center">No shadows or effects</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage" style="background: linear-gradient(120deg,#7c3aed,#06b6d4); border-radius: 10px; padding: 18px 0">
+        <span class="wm" style="font-size:36px; color:#fff">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <p class="small" style="text-align:center">No busy / gradient backgrounds</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage"><span class="wm" style="font-size:40px; text-transform: uppercase; letter-spacing: 0.06em">Huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span></div>
+      <p class="small" style="text-align:center">Don't retype or restyle it</p>
+    </div>
+    <div class="card dont">
+      <span class="x">✕</span>
+      <div class="stage">
+        <svg width="76" height="76" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="8" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="small" style="text-align:center">Don't change tile corners</p>
+    </div>
+  </div>
+  <p class="body" style="margin-top:16px">Also never: place the wordmark in ALL CAPS, swap the play for another icon, add extra elements inside the ring, or set the wordmark in any font other than the supplied artwork. The gradient (violet→cyan) is a <b style="color:#fff">supporting accent for campaigns only</b> — never the logo itself.</p>
+</section>
+
+<!-- ============ 04 COLOR ============ -->
+<section>
+  <h2>04 · Colour</h2>
+  <h3>Ink, paper, and one signal colour</h3>
+  <p class="body">Hukora is black-and-white with a single loud accent. The orange-red play is the brand's heartbeat — used sparingly, it makes every touchpoint feel like pressing play.</p>
+
+  <div class="grid4" style="margin-top:20px">
+    <div class="swatch"><div class="chip" style="background:#131315"></div><div class="info"><b>Ink</b><span>#131315 · Primary text &amp; tile</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FF3B1F"></div><div class="info"><b>Signal</b><span>#FF3B1F · Play, accents, CTAs</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="info"><b>Paper</b><span>#FFFFFF · Light backgrounds</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#F8F8F6"></div><div class="info"><b>Bone</b><span>#F8F8F6 · Soft light surface</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#17171C"></div><div class="info"><b>Surface</b><span>#17171C · Dark UI cards</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#71717A"></div><div class="info"><b>Slate</b><span>#71717A · Captions, metadata</span></div></div>
+    <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#7C3AED,#06B6D4)"></div><div class="info"><b>Gradient</b><span>#7C3AED → #06B6D4 · Campaigns only</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#34D399"></div><div class="info"><b>Proof green</b><span>#34D399 · Success/results data only</span></div></div>
+  </div>
+
+  <div class="ratiobar">
+    <div style="flex:55; background:#131315; color:#fff">Ink / Paper · 85%</div>
+    <div style="flex:10; background:#FF3B1F; color:#fff">Signal · 10%</div>
+    <div style="flex:5; background:linear-gradient(90deg,#7C3AED,#06B6D4); color:#fff">5%</div>
+  </div>
+  <p class="small" style="color:#8e8e96; margin-top:10px; font-size:13px">Usage ratio: neutrals dominate. Signal is a spice, not a sauce — if everything is orange, nothing reads as "play".</p>
+
+  <table>
+    <tr><th>Pairing</th><th>Use</th><th>Notes</th></tr>
+    <tr><td><b>Ink on Paper</b></td><td>Body text, wordmark</td><td>Default. Highest contrast, always safe.</td></tr>
+    <tr><td><b>Paper on Ink</b></td><td>Dark UI, video overlays</td><td>Default reversed. Play stays Signal.</td></tr>
+    <tr><td><b>Signal on Ink</b></td><td>Large type, icons, play only</td><td>Fine at display sizes; avoid small body text.</td></tr>
+    <tr><td><b>Signal on Paper</b></td><td>Large/bold elements only</td><td>Check contrast for anything under 18px bold.</td></tr>
+    <tr><td><b>Gradient</b></td><td>Campaigns, launch, ads</td><td>Never behind text, never in the logo.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 05 TYPE ============ -->
+<section>
+  <h2>05 · Typography</h2>
+  <h3>Poppins — geometric, friendly, serious</h3>
+  <div class="grid2">
+    <div class="card light">
+      <div class="spec-aa">Aa</div>
+      <p class="small" style="margin-top:14px"><b style="color:#131315">Poppins</b> · ExtraBold (800) for display &amp; hooks · SemiBold (600) headings · Medium (500) UI labels · Regular (400) body. Fallback: system sans. The wordmark is supplied artwork matching Poppins ExtraBold with −4.5% tracking — never retype it.</p>
+    </div>
+    <div class="card">
+      <h4>Type scale</h4>
+      <table style="margin-top:4px">
+        <tr><th>Style</th><th>Size / leading</th><th>Use</th></tr>
+        <tr><td><b style="font-size:20px">Hook headline</b></td><td>40px / 1.1 · 800</td><td>Clip hooks, hero copy</td></tr>
+        <tr><td><b style="font-size:17px; font-weight:600">Section title</b></td><td>24px / 1.25 · 600</td><td>Headings</td></tr>
+        <tr><td>Body</td><td>16px / 1.65 · 400</td><td>Paragraphs, UI</td></tr>
+        <tr><td>Caption</td><td>13px / 1.5 · 400</td><td>Metadata, footnotes</td></tr>
+        <tr><td><b style="letter-spacing:2px; font-size:12px">LABEL</b></td><td>12px · 700 · +2 tracking</td><td>Eyebrows, buttons</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="body" style="margin-top:16px"><b style="color:#fff">Rules:</b> sentence case everywhere (the brand is lowercase-friend, not shouty); hooks max ~12 words on screen; captions word-by-word highlight in Ink on Paper chip or Paper on Ink — never Signal text on footage.</p>
+</section>
+
+<!-- ============ 06 VOICE ============ -->
+<section>
+  <h2>06 · Voice</h2>
+  <h3>Proof over promises</h3>
+  <p class="body">Hukora talks like a straight-shooting editor who shows receipts. We never promise virality or instant growth — we promise faster production and honest learning. Safety checks are <b style="color:#fff">early warnings</b>, never guarantees.</p>
+  <table>
+    <tr><th style="width:50%">Say this ✓</th><th>Say this ✕</th></tr>
+    <tr><td class="say">"Predicted #3 — actually #1. Here's why the hook worked."</td><td class="dontsay">"Guaranteed viral Shorts"</td></tr>
+    <tr><td class="say">"Flagged: music risk before upload. YouTube runs its own check too."</td><td class="dontsay">"100% copyright-safe, guaranteed"</td></tr>
+    <tr><td class="say">"Viewers left at second 4 — we opened on the strong line instead."</td><td class="dontsay">"The algorithm just loves this"</td></tr>
+    <tr><td class="say">"One podcast in, a week of Shorts out."</td><td class="dontsay">"AI magic that blows up your channel"</td></tr>
+    <tr><td class="say">"Next week gets smarter."</td><td class="dontsay">"Set it and forget it"</td></tr>
+  </table>
+  <p class="body" style="margin-top:16px"><b style="color:#fff">Taglines:</b> Primary — <i>"One long video. A week of Shorts that learn."</i> Supporting — "Sharper every week." · "Proof over virality scores." · "Hooks written in your own words."</p>
+</section>
+
+<!-- ============ 07 APPLICATIONS ============ -->
+<section>
+  <h2>07 · Applications</h2>
+  <h3>The mark at work</h3>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="label">Clip watermark — free tier</div>
+      <div class="fakeclip" style="margin-top:16px">
+        <div class="cap">your clip · captions here</div>
+        <svg class="mark" width="46" height="46" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="small" style="margin-top:14px">Bare Play-O (no tile), bottom-right, inside platform safe zones, ~92% opacity. Paid plans remove it.</p>
+    </div>
+    <div class="card">
+      <div class="label">Social avatar &amp; launch post</div>
+      <div class="socialcard" style="margin-top:16px">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px">
+          <svg width="38" height="38" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+            <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <span class="wm" style="font-size:26px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+        </div>
+        <div class="hook">Viewers left at second 4.<br>So we <span>opened on the strong line.</span></div>
+        <div class="foot"><span>Retention Coach · Week 2</span><span>hukora.app</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">Hook copy: ExtraBold Poppins, one phrase underlined in Signal. Avatar uses the bare mark in a circle crop.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; align-items:flex-end; gap:36px; justify-content:center; flex-wrap:wrap">
+      <div style="text-align:center">
+        <svg width="72" height="72" viewBox="0 0 100 100">
+          <rect width="100" height="100" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="small" style="margin-top:8px">Avatar</div>
+      </div>
+      <div style="text-align:center">
+        <svg width="48" height="48" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="small" style="margin-top:8px">App icon</div>
+      </div>
+      <div style="text-align:center">
+        <svg width="32" height="32" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="small" style="margin-top:8px">Favicon 32</div>
+      </div>
+      <div style="text-align:center">
+        <svg width="16" height="16" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+          <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="small" style="margin-top:8px">Favicon 16</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 CHECKLIST ============ -->
+<section>
+  <h2>08 · Asset checklist</h2>
+  <h3>To finalize the brand</h3>
+  <div class="card">
+    <ul class="checklist">
+      <li><b>Buy hukora.app</b> (+ hukora.com if affordable) — privacy on, auto-renew on. this is the public home.</li>
+      <li><b>Claim handles:</b> @hukora / @tryhukora on X, Instagram, TikTok, YouTube, LinkedIn.</li>
+      <li><b>Trademark search</b> (USPTO / EUIPO / Nigeria) for Hukora in software/video classes before public launch.</li>
+      <li><b>Export finals:</b> SVG masters + transparent PNGs (wordmark light/dark, tile, bare mark), favicon .ico set, avatar pack, watermark file.</li>
+      <li><b>Set up email:</b> hello@hukora.app once the domain is live.</li>
+      <li><b>Set Poppins</b> in the landing page and product UI per §05.</li>
+    </ul>
+  </div>
+  <p class="body" style="margin-top:16px">Roadmap note: the identity is built for the learning loop story — <b style="color:#fff">V1 Sell</b> (Clip Studio, Hook Lab, Voice Clean, safety checks) → <b style="color:#fff">V2 Learn</b> (Retention Coach, packaging lab) → <b style="color:#fff">V3 Expand</b> (Comment Planner, explainers). The brand voice in §06 stays the same at every stage: proof over promises.</p>
+</section>
+
+<footer>
+  Hukora Brand Styleguide v1.0 · Primary wordmark R1 + Standalone mark A<br>
+  Ink #131315 · Signal #FF3B1F · Poppins · hukora.app<br>
+  One long video. A week of Shorts that learn.
+</footer>
+
+</div>
+
+</body>
+</html>

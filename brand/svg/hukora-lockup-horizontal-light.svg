@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2254 560" fill="none">
+  <rect x="4" y="4" width="552" height="552" rx="146" fill="#131315"/>
+  <circle cx="280" cy="280" r="134" fill="none" stroke="#FFFFFF" stroke-width="45"/>
+  <polygon points="249,213 367,280 249,347" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="22" stroke-linejoin="round"/>
+  <g transform="translate(739 106) scale(0.4527)">
+    <text x="0" y="711" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="900" font-weight="800" letter-spacing="-32" fill="#131315">huk</text>
+    <text x="2368" y="711" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="900" font-weight="800" letter-spacing="-32" fill="#131315">ra</text>
+    <circle cx="2059" cy="450" r="271" stroke="#131315" stroke-width="91"/>
+    <polygon points="1993,336 2211,450 1993,564" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="49" stroke-linejoin="round"/>
+  </g>
+</svg>

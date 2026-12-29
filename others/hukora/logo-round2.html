@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — Standalone Mark, Round 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #101014; color: #f5f5f7; padding: 40px 24px 60px; }
+  header { max-width: 980px; margin: 0 auto 30px; text-align: center; }
+  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  header p { color: #a1a1aa; margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { border-radius: 20px; padding: 36px 30px 24px; border: 1px solid #26262e; background: #17171c; }
+  .card.light { background: #f8f8f6; color: #131315; }
+  .stage { display: flex; align-items: center; justify-content: center; min-height: 170px; }
+  .name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 22px; }
+  .name .n { color: #ff3b1f; }
+  .desc { color: #8e8e96; font-size: 14px; line-height: 1.55; margin-top: 7px; }
+  .card.light .desc { color: #5c5c60; }
+  .tag { display:inline-block; margin-top:12px; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; background:#ff3b1f; color:#fff; }
+  .card.light .tag { background:#131315; }
+  footer { text-align:center; color:#71717a; font-size:14px; margin-top:22px; line-height:1.6; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <h1>hukora — standalone mark, round 2</h1>
+  <p>One clever substitution per mark · clean geometry · no composites</p>
+</header>
+
+<div class="wrap">
+<div class="grid">
+
+  <!-- A -->
+  <div class="card">
+    <div class="stage">
+      <svg width="160" height="160" viewBox="0 0 100 100">
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+        <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="8"/>
+        <path d="M44.5 38 L65.5 50 L44.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">A</span> — Play-O, perfected</div>
+    <p class="desc">Your original M1, finally done properly: thinner ring, larger play, optical centring (triangle nudged right). Nothing added, nothing clever — just correct. If in doubt, this is the safe professional choice.</p>
+    <span class="tag">Safest</span>
+  </div>
+
+  <!-- B -->
+  <div class="card">
+    <div class="stage">
+      <svg width="160" height="160" viewBox="0 0 100 100">
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+        <!-- h stem + arch, single stroke -->
+        <path d="M35 24 V76" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+        <path d="M35 53 C35 44 42 40 50 42 C56 44 60 48 61 54" fill="none" stroke="#fff" stroke-width="10.5" stroke-linecap="round"/>
+        <!-- play triangle as the h's right leg -->
+        <path d="M59 50 L79 63 L59 76 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">B</span> — h with a play leg</div>
+    <p class="desc">The h's right leg <i>is</i> a play button in orange. One substitution, instantly readable: letter + video. The arch curves into the triangle so it feels drawn in one motion.</p>
+    <span class="tag">Cleverest</span>
+  </div>
+
+  <!-- C -->
+  <div class="card">
+    <div class="stage">
+      <svg width="160" height="160" viewBox="0 0 100 100">
+        <path d="M50 15 A35 35 0 1 1 15 50" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round"/>
+        <polygon points="15,33 6,52 24,52" fill="#fff"/>
+        <path d="M43.5 39.5 L62 50 L43.5 60.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">C</span> — Hook-loop play</div>
+    <p class="desc">The ring opens into a looping arrow that ends in a <b>hook</b> — replay + learning loop + your name's origin, in one stroke. Bare version: sits directly on video, tiles, anywhere.</p>
+    <span class="tag">Most ownable</span>
+  </div>
+
+  <!-- D -->
+  <div class="card light">
+    <div class="stage">
+      <svg width="160" height="160" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="gradD" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="url(#gradD)"/>
+        <!-- h, single stroke -->
+        <path d="M36 26 V74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M36 52 C36 42 44 38 52 40 C59 42 63 47 63 54 V74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- play cut into the arch counter -->
+        <path d="M49 51 L59.5 57.5 L49 64 Z" fill="#131315"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">D</span> — h on gradient, play cut-out</div>
+    <p class="desc">A proper drawn <b>h</b> (not a font glyph) on the violet→cyan gradient, with the play punched out of its arch in black. Warmest, friendliest of the set — creator-first rather than tech-first.</p>
+    <span class="tag">Friendliest</span>
+  </div>
+
+</div>
+
+<footer>Reply with a letter — or say what's off (too plain / too clever / wrong colours / shapes) and I'll push that direction properly.</footer>
+
+</div>
+
+</body>
+</html>

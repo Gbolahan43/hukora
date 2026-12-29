@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — Refined Play-O Logo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #101014; color: #f5f5f7; padding: 40px 24px 60px; }
+  header { max-width: 980px; margin: 0 auto 30px; text-align: center; }
+  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  header p { color: #a1a1aa; margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .card { border-radius: 20px; padding: 38px 30px 26px; margin-bottom: 18px; border: 1px solid #26262e; }
+  .card.light { background: #f8f8f6; color: #131315; }
+  .card.dark { background: #17171c; }
+  .stage { display: flex; align-items: center; justify-content: center; min-height: 120px; }
+  .wm { font-size: 72px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; display: inline-flex; align-items: baseline; }
+  .o { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 0.705em; height: 0.705em; border-radius: 50%; border: 0.118em solid currentColor; margin: 0 0.015em; transform: translateY(-0.015em); flex: none; }
+  .o svg { width: 40%; height: 40%; margin-left: 9%; display: block; }
+  .name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 24px; }
+  .name .n { color: #ff3b1f; }
+  .desc { color: #8e8e96; font-size: 14px; line-height: 1.55; margin-top: 7px; max-width: 640px; }
+  .card.light .desc { color: #5c5c60; }
+  .rec { display:inline-block; margin-top:12px; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; background:#ff3b1f; color:#fff; }
+  .card.dark .rec { background:#2a2a33; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  .row .card { margin-bottom: 0; }
+  .smalltest { display:flex; align-items:flex-end; gap:44px; justify-content:center; flex-wrap:wrap; }
+  .smalltest .lbl { text-align:center; color:#8e8e96; font-size:11px; margin-top:10px; letter-spacing:1px; }
+  .fixes { background:#17171c; border:1px solid #26262e; border-radius:20px; padding:26px 30px; margin-bottom:18px; }
+  .fixes h3 { font-size:15px; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+  .fixes ul { list-style:none; }
+  .fixes li { color:#b9b9c0; font-size:14.5px; line-height:1.5; padding:7px 0 7px 26px; position:relative; border-top:1px solid #22222a; }
+  .fixes li:first-of-type { border-top:none; }
+  .fixes li::before { content:"✓"; position:absolute; left:0; color:#ff3b1f; font-weight:800; }
+  .fixes b { color:#fff; }
+  .swatches { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .sw { display:flex; align-items:center; gap:8px; font-size:12.5px; color:#b9b9c0; background:#101014; border:1px solid #26262e; padding:7px 12px 7px 8px; border-radius:999px; }
+  .dot { width:18px; height:18px; border-radius:50%; flex:none; }
+  footer { text-align:center; color:#71717a; font-size:14px; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<!-- shared gradient defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gradPlay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <h1>hukora — Concept 02, refined</h1>
+  <p>The Play-O wordmark, polished · hukora.app</p>
+</header>
+
+<div class="wrap">
+
+  <div class="fixes">
+    <h3>What was refined</h3>
+    <ul>
+      <li><b>Ring weight matched to the letters</b> — the "o" stroke now equals the stem thickness of <b>h, u, k, r, a</b> (previously too thin, so it looked pasted on).</li>
+      <li><b>Ring sized to x-height</b> — shrunk ~8% so the o sits <i>with</i> the word instead of shouting over it; tiny overshoot kept so alignment reads optically correct.</li>
+      <li><b>Play triangle optically centred</b> — nudged right and up, corners rounded, ~15% larger so it reads at small sizes.</li>
+      <li><b>Kerning tightened</b> — negative tracking overall, with the <b>k–o</b> and <b>o–r</b> gaps closed so the o feels carved from the same word.</li>
+      <li><b>One accent only</b> — black type, and just the play triangle carries the colour. Everything else stays quiet.</li>
+    </ul>
+    <div class="swatches">
+      <span class="sw"><span class="dot" style="background:#131315"></span>Ink #131315</span>
+      <span class="sw"><span class="dot" style="background:#FF3B1F"></span>Signal orange-red #FF3B1F</span>
+      <span class="sw"><span class="dot" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)"></span>Gradient option</span>
+      <span class="sw"><span class="dot" style="background:#ffffff;border:1px solid #444"></span>White (dark bg)</span>
+    </div>
+  </div>
+
+  <!-- R1 -->
+  <div class="card light">
+    <div class="stage">
+      <span class="wm">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+    </div>
+    <div class="name"><span class="n">R1</span> — Refined primary</div>
+    <p class="desc">Black wordmark, orange-red play. High energy, unmistakably video, works in pure black-and-white too (play just turns black). This is the one I'd lock in.</p>
+    <span class="rec">Recommended</span>
+  </div>
+
+  <div class="row">
+    <!-- R2 -->
+    <div class="card light">
+      <div class="stage">
+        <span class="wm" style="font-size:56px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="url(#gradPlay)" stroke="url(#gradPlay)" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div class="name"><span class="n">R2</span> — Gradient play</div>
+      <p class="desc">Same mark, violet→cyan play triangle. More &ldquo;AI-tech&rdquo;, ties back to Concept 01's tile if you ever want an icon.</p>
+    </div>
+    <!-- R3 -->
+    <div class="card dark">
+      <div class="stage">
+        <span class="wm" style="font-size:56px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div class="name"><span class="n">R3</span> — Reversed</div>
+      <p class="desc">White on dark — for your website hero, video intros and watermarks on clips. The orange-red play pops beautifully on black.</p>
+    </div>
+  </div>
+
+  <!-- R4 icon + small size test -->
+  <div class="card dark" style="margin-top:18px">
+    <div class="stage smalltest">
+      <div style="display:flex;align-items:center;gap:16px">
+        <svg width="84" height="84" viewBox="0 0 100 100">
+          <rect x="2" y="2" width="96" height="96" rx="26" fill="#131315"/>
+          <rect x="2" y="2" width="96" height="96" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width="9"/>
+          <path d="M42 37 L66 50 L42 63 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <span class="wm" style="font-size:40px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+      </div>
+      <div>
+        <span class="wm" style="font-size:22px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+        <div class="lbl">WEBSITE HEADER · 22PX</div>
+      </div>
+      <div>
+        <span class="wm" style="font-size:15px">huk<span class="o"><svg viewBox="0 0 24 24"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3" stroke-linejoin="round"/></svg></span>ra</span>
+        <div class="lbl">FOOTER / EMAIL · 15PX</div>
+      </div>
+    </div>
+    <div class="name"><span class="n">R4</span> — Icon + small sizes</div>
+    <p class="desc">The play-O alone becomes your avatar/favicon (left). Suggestion: use the full wordmark down to ~20px, then switch to the icon tile below that — standard practice for wordmarks.</p>
+  </div>
+
+  <footer>Pick an R-variant (R1–R4) and a play colour — solid orange-red or gradient — and I'll build the final logo files.</footer>
+
+</div>
+
+</body>
+</html>

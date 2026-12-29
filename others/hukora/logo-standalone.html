@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hukora — Standalone Logo Mark</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; background: #101014; color: #f5f5f7; padding: 40px 24px 60px; }
+  header { max-width: 980px; margin: 0 auto 30px; text-align: center; }
+  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+  header p { color: #a1a1aa; margin-top: 8px; font-size: 15px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .card { border-radius: 20px; padding: 34px 30px 24px; margin-bottom: 18px; border: 1px solid #26262e; background: #17171c; }
+  .stage { display: flex; align-items: center; justify-content: center; }
+  .name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 22px; }
+  .name .n { color: #ff3b1f; }
+  .desc { color: #8e8e96; font-size: 14px; line-height: 1.55; margin-top: 7px; max-width: 660px; }
+  .rec { display:inline-block; margin-top:12px; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; background:#ff3b1f; color:#fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid2 .card { margin-bottom: 0; }
+  .avatar-row { display:flex; align-items:flex-end; gap:36px; justify-content:center; flex-wrap:wrap; }
+  .avatar-row .lbl { text-align:center; color:#8e8e96; font-size:11px; margin-top:10px; letter-spacing:1px; }
+  .circlecrop { border-radius: 50%; overflow: hidden; line-height: 0; }
+  .fakeclip { position: relative; width: 100%; max-width: 560px; aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(135deg,#26262e,#131315 60%); margin: 0 auto; overflow:hidden; }
+  .fakeclip .cap { position:absolute; left:0; right:0; bottom:34%; text-align:center; font-weight:800; color:#ffffff22; font-size:26px; letter-spacing:-.5px; }
+  .fakeclip .mark { position:absolute; right:16px; bottom:14px; opacity:.92; }
+  footer { text-align:center; color:#71717a; font-size:14px; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="tileGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <h1>hukora — standalone mark</h1>
+  <p>The symbol that works without the wordmark: app icon · avatar · favicon · clip watermark</p>
+</header>
+
+<div class="wrap">
+
+  <!-- M1 -->
+  <div class="card">
+    <div class="stage">
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="none" stroke="#2e2e36" stroke-width="2"/>
+        <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+        <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">M1</span> — Play-O tile</div>
+    <p class="desc">Your wordmark's "o" lifted straight out, on an ink tile — ring and play proportions match the letterform exactly, so icon and wordmark feel like one family. Instantly reads as video at favicon size.</p>
+    <span class="rec">Recommended primary</span>
+  </div>
+
+  <div class="grid2">
+    <!-- M2 -->
+    <div class="card">
+      <div class="stage">
+        <svg width="130" height="130" viewBox="0 0 100 100">
+          <path d="M50 17 A33 33 0 1 1 17 50" fill="none" stroke="url(#ringGrad)" stroke-width="9" stroke-linecap="round"/>
+          <polygon points="17,36 8,52 26,52" fill="#06b6d4"/>
+          <path d="M43 40 L62 50 L43 60 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="name"><span class="n">M2</span> — Loop-play</div>
+      <p class="desc">The ring becomes an open <b>loop arrow</b> (gradient) around the play — "watch, learn, loop back smarter." Most distinctive option; the arrow doubles as <i>replay</i>, which fits clips perfectly.</p>
+    </div>
+    <!-- M3 -->
+    <div class="card">
+      <div class="stage">
+        <svg width="130" height="130" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="url(#tileGrad)"/>
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#fff" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="name"><span class="n">M3</span> — Gradient tile</div>
+      <p class="desc">Same Play-O, violet→cyan tile. Use if you want the icon to signal "AI" first and video second — more tech-startup, less creator-tool.</p>
+    </div>
+  </div>
+
+  <!-- M5 bare mark + watermark -->
+  <div class="card" style="margin-top:18px">
+    <div class="stage" style="gap:40px; flex-wrap:wrap;">
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="9"/>
+        <path d="M42.5 38 L64 50 L42.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+      </svg>
+      <svg width="110" height="110" viewBox="0 0 100 100">
+        <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+        <text x="49" y="76" text-anchor="middle" font-size="72" font-weight="800" fill="#fff" font-family="Arial, sans-serif">h</text>
+        <path d="M61 49 L75 57.5 L61 66 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="name"><span class="n">M4 / M5</span> — Bare mark &nbsp;·&nbsp; h-monogram (experimental)</div>
+    <p class="desc"><b>M4 (left):</b> tile-less ring+play — your watermark and overlay version; place it directly on video. <b>M5 (right):</b> the letter <b>h</b> with a play tucked under its arch — ties icon to initial, but busier at small sizes; shown for comparison.</p>
+  </div>
+
+  <!-- Usage -->
+  <div class="card">
+    <div class="avatar-row">
+      <div>
+        <div class="circlecrop">
+          <svg width="96" height="96" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#131315"/>
+            <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+            <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="lbl">SOCIAL AVATAR</div>
+      </div>
+      <div>
+        <svg width="48" height="48" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">APP ICON</div>
+      </div>
+      <div>
+        <svg width="32" height="32" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">FAVICON 32PX</div>
+      </div>
+      <div>
+        <svg width="16" height="16" viewBox="0 0 100 100">
+          <rect x="3" y="3" width="94" height="94" rx="26" fill="#131315"/>
+          <circle cx="50" cy="50" r="25" fill="none" stroke="#fff" stroke-width="8.5"/>
+          <path d="M42.5 37.5 L65 50 L42.5 62.5 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="lbl">FAVICON 16PX</div>
+      </div>
+    </div>
+    <div class="name"><span class="n">Usage</span> — avatar → favicon</div>
+    <p class="desc">M1 survives every size including 16px — the ring stays open and the play stays visible. Below ~20px, drop the tile border details and keep ring+play only.</p>
+    <div class="fakeclip" style="margin-top:22px">
+      <svg width="100%" height="100%" viewBox="0 0 560 315" preserveAspectRatio="none" style="position:absolute;inset:0">
+        <rect width="560" height="315" fill="none"/>
+      </svg>
+      <div class="cap">your clip here</div>
+      <svg class="mark" width="44" height="44" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="27" fill="none" stroke="#fff" stroke-width="9"/>
+        <path d="M42.5 38 L64 50 L42.5 62 Z" fill="#FF3B1F" stroke="#FF3B1F" stroke-width="4.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="desc" style="margin-top:14px">Bare mark (M4) as a corner watermark on free-tier clips — branding that travels with every share.</p>
+  </div>
+
+  <footer>My pick: <b>M1</b> as the everyday icon + <b>M2</b> kept for the landing page / brand moments where the "learning loop" story matters.</footer>
+
+</div>
+
+</body>
+</html>
