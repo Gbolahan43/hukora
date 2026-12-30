@@ -163,7 +163,7 @@ Review: `GET /ledger` · `GET /calendar` · `GET /scorecard` · `GET|POST /trend
 | 7 Radar/digest | ✅/gated | trend capture→link→digest stats/body correct; **email 501 gate verified; live SES send unwired** |
 | Caption Studio | ✅ | 29 s test source (licensed Mixkit footage + original Piper narration) → Whisper `base` 9 segments/word timings → suggest window 2.6–18.3 s Rule 3 pass → Signal Impact/Bebas Neue export 15.7 s 1080×1920 H.264/AAC (7.3 MB); frames confirm moving Signal accent. Geist + Instrument Serif italic smoke renders also passed; `captions.srt` round-trips; downloads served as attachments. Local dev evidence: `ep-eec10cea` / `clip-50d4d8eb` (media under gitignored `data/uploads` + `data/exports`) |
 | Test gate | ✅ | `npm test` — Vitest 5.1.2, 6 files / 35 tests, ~0.5 s; failures demonstrated during development (SRT separator + speaker-digit bugs fixed) |
-| CI | ✅ config / pending first run | `.github/workflows/ci.yml` runs `npm ci → typecheck → test → build` on main/PRs; the local equivalent passed, workflow has not yet executed on GitHub |
+| CI | ✅ green | `.github/workflows/ci.yml` ran successfully on GitHub for commit `39cce93` (2026-12-30): `npm ci → typecheck → test → build`; branch protection still manual |
 | Docker image | ✅ local x64 | Multi-stage build completed (`hukora:test`). Container `/api/health` = clean seed; `/ops/unlock` + upload → Whisper base (10 segments) → suggest → export (`7207 KB`) passed inside container; Piper 1.9.3 and faster-whisper/cv2 imports passed. ARM64 wheels verified; Oracle build/deploy pending account/VM |
 | Oracle deploy | ⏳ pending | `deploy/oracle/README.md` + `setup.sh` + compose/Caddy ready. Needs operator signup, 2 OCPU/12 GB Ampere VM, and `.env`. Actual deploy not yet run |
 | Production build | ✅ | `next build` exit 0 (2026-12-30 after Docker/TypeScript move); server runs `next start` |
@@ -217,7 +217,7 @@ Offset: DFY target 3 × $300/mo = **$900/mo** covers the recommended tier ~13× 
 ## 12. Roadmap — immediate next steps (ordered)
 
 1. **Deploy to Oracle Cloud Always Free** — operator creates the account + 2 OCPU/12 GB Ampere VM, then follow `deploy/oracle/README.md`. Docker image, Compose/Caddy, setup script, and HTTPS path are ready. Needs account signup (card/phone verification) and the VM.
-2. **CI gate + branch protection** (workflow is in repo; push it, then enable branch protection with the CI check required) — P0 hygiene. [prompts.md P7]
+2. **CI gate + branch protection** (workflow runs and the first GitHub CI run is green; enable branch protection with the CI check required) — P0 hygiene. [prompts.md P7]
 3. **Keys sprint** (operator): add `YOUTUBE_API_KEY`, `DEEPSEEK_API_KEY`/`ANTHROPIC_API_KEY` (planned adapters), Drive OAuth trio, `BFL_API_KEY`, and `VIMEO_ACCESS_TOKEN` to the deployment `.env`; test one integration at a time following §5 and P5. YouTube stays metadata/results-only — no downloader. [P5]
 4. **AI provider adapter slice** (DeepSeek + Claude behind `lib/ai.ts` or similar), key-gated 501s, verify current official docs/prices first; use for script/copy assistance, show estimated cost before and actual after. **Planned, not wired.**
 5. **Real posting loop**: import a fresh real episode (Drive regression or owner upload), approve+schedule clips, post manually, enter/pull day-1/3/7 results, watch scorecard move. This is the product proof.

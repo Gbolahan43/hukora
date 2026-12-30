@@ -368,7 +368,7 @@ Built back-to-back per operator instruction; each slice typechecked + live-teste
 **Test gate** (`tests/`, `npm test`)
 - Vitest 5.1.2, 35 tests across similarity/original-value, transcript parsing, digest math, script drafting, moment suggestions, and the new caption engine.
 - `npm test` fails-capable: it caught an SRT round-trip bug (adjacent cues lacked the blank-line separator) and a speaker-label parser gap (`Speaker 1:` with digits). Both fixed.
-- **CI:** `.github/workflows/ci.yml` runs `npm ci → typecheck → test → build` on main and PRs. The workflow is in the working tree; it has not yet executed on GitHub and branch protection must be enabled by the operator.
+- **CI:** `.github/workflows/ci.yml` runs `npm ci → typecheck → test → build` on main and PRs. First run succeeded on GitHub (`39cce93`, 2026-12-30); branch protection still needs to be enabled by the operator.
 
 **Env / planned AI:** `.env.example` documents `YOUTUBE_API_KEY` with its metadata-only boundary and adds placeholders for **planned** DeepSeek and Claude adapters (`DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY` plus model vars). No feature reads the AI keys yet; adapters are a later slice, not claimed as live.
 
