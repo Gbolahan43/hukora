@@ -1,0 +1,65 @@
+services:
+  hukora:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hukora:local
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      HUKORA_DATA_FILE: /app/hukora-web/data/hukora-store.json
+      HF_HOME: /app/hukora-web/data/models
+      ASR_PYTHON: /app/asr-runtime/.venv/bin/python
+      PIPER_VOICE: /app/asr-runtime/piper/voice.onnx
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      HUKORA_FONT: /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+      ASR_MODEL: ${ASR_MODEL:-base}
+      HUKORA_OPERATOR_PIN: ${HUKORA_OPERATOR_PIN:?Set HUKORA_OPERATOR_PIN in .env}
+    volumes:
+      # Sibling of the repo: /opt/hukora/data when the repo is /opt/hukora/app.
+      - ../data:/app/hukora-web/data
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      hukora:
+        condition: service_healthy
+    environment:
+      HUKORA_DOMAIN: ${HUKORA_DOMAIN:?Set HUKORA_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/oracle/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

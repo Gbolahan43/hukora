@@ -25,7 +25,7 @@ function parseTimestamp(raw: string): number | null {
   return Number.isFinite(total) ? total : null;
 }
 
-const SPEAKER_RE = /^([A-Z][A-Za-z'’ .-]{0,24}):\s+(.+)$/;
+const SPEAKER_RE = /^([A-Z][A-Za-z0-9'’ .-]{0,24}):\s+(.+)$/;
 
 function splitSpeaker(text: string, fallback: string): { speaker: string; text: string } {
   const m = text.match(SPEAKER_RE);

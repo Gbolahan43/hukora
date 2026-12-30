@@ -31,6 +31,29 @@ export interface WordTiming {
   p?: number; // ASR confidence 0..1
 }
 
+/** Caption Studio — per-clip burned-caption look, applied at export. */
+export type CaptionFontId = "geist" | "instrument-serif" | "bebas-neue";
+export type CaptionAnimation = "word-pop" | "fade" | "none";
+export type CaptionPosition = "lower" | "center";
+
+export interface CaptionStyle {
+  /** Stable preset id for UI grouping; customised styles keep the base id. */
+  preset: string;
+  font: CaptionFontId;
+  /** ASS font size in 1080×1920 PlayRes coordinates. */
+  fontSize: number;
+  bold: boolean;
+  italic: boolean;
+  uppercase: boolean;
+  primaryColor: string;
+  highlightColor: string;
+  outlineColor: string;
+  outlineWidth: number;
+  shadow: number;
+  animation: CaptionAnimation;
+  position: CaptionPosition;
+}
+
 export type JobType = "transcribe" | "export" | "voiceover" | "video";
 
 export interface ExternalRef {
@@ -142,6 +165,8 @@ export interface ClipRecord {
   voiceoverFile?: string;
   studioFile?: string;
   characterPrompt?: string;
+  /** Caption Studio style (backfilled to the Hukora Classic default on load). */
+  captionStyle?: CaptionStyle;
   createdAt: string;
 }
 

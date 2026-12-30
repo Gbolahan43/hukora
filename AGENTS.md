@@ -9,6 +9,8 @@ npm ci                      # install (lockfile committed)
 npm run dev                 # dev server :3000
 npm run build && npm run start   # production
 npm run typecheck           # REQUIRED gate (tsc --noEmit, strict)
+npm test                    # REQUIRED gate (Vitest: pure-lib tests)
+docker compose up -d --build # Oracle/Docker deployment (see deploy/oracle/README.md)
 ```
 
 Python runtime (sibling dir `../asr-runtime/`): `.venv/bin/pip install faster-whisper==1.2.1 numpy opencv-python-headless==4.10.0.84`; Piper via **system** `python3 -m pip install piper-tts` (venv python lacks it). Pins: `runtime-requirements.txt`.
@@ -34,7 +36,7 @@ Rights first (no rights = no render) · no ripping (official APIs + user uploads
 
 ## Definition of done
 
-- [ ] `npm run typecheck` exit 0 **and** `npm run build` exit 0 (gates must be able to fail — no placeholder tests, no skipped suites counted as coverage)
+- [ ] `npm run typecheck` exit 0, `npm test` exit 0, **and** `npm run build` exit 0 (gates must be able to fail — no placeholder tests, no skipped suites counted as coverage)
 - [ ] Live smoke of every touched path (API response or UI screenshot), real-file test where media is involved
 - [ ] Server restarted if `.env.local`/store/schema changed
 - [ ] `README.md` changelog + `HANDOVER.md` status updated in the same change; planned work labeled planned

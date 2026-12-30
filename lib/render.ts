@@ -1,7 +1,8 @@
 /**
- * Clip export renderer (basic Slice 3) — FFmpeg, local, $0 marginal cost.
- * 9:16 (1080×1920), burned ASS captions in the Shorts safe zone, loudnorm
- * to −14 LUFS, plus an SRT sidecar. Framing per format profile:
+ * Clip export renderer — FFmpeg, local, $0 marginal cost.
+ * 9:16 (1080×1920), burned ASS captions in the Shorts safe zone (word-timed
+ * animated captions + selectable bundled fonts from Caption Studio), loudnorm
+ * to −14 LUFS, plus SRT/ASS sidecars. Framing per format profile:
  * talking-head/two-person → aspect-fill crop; screen → blurred backdrop
  * with the full frame letterboxed (UI stays legible); audio-only sources
  * render over a branded slate so the timing/captions are still provable.
@@ -19,7 +20,8 @@ import {
   saveStore,
 } from "./store";
 import { ffmpegPath, probeMedia } from "./media";
-import type { ClipRecord, JobRecord, SourceVideo, TranscriptSegment } from "./ledger-types";
+import { buildAss, buildCaptionCues, buildSrt, defaultCaptionStyle, normalizeCaptionStyle } from "./captions";
+import type { ClipRecord, JobRecord, SourceVideo } from "./ledger-types";
 
 const execFileP = promisify(execFile);
 
@@ -32,92 +34,6 @@ export function exportDirFor(clipId: string): string {
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
-
-interface Cue {
-  start: number; // seconds, clip-relative
-  end: number;
-  text: string;
-}
-
-function wrapCaption(text: string, maxChars = 38): string {
-  const words = text.replace(/\{[^}]*\}/g, "").split(/\s+/).filter(Boolean);
-  const lines: string[] = [];
-  let line = "";
-  for (const w of words) {
-    if (line && line.length + 1 + w.length > maxChars) {
-      lines.push(line);
-      line = w;
-    } else {
-      line = line ? `${line} ${w}` : w;
-    }
-    if (lines.length === 2) {
-      // fold the rest into the second line (captions stay readable, not verbatim-perfect)
-      const rest = words.slice(words.indexOf(w) + 1).join(" ");
-      lines[1] = `${line} ${rest}`.trim();
-      line = "";
-      break;
-    }
-  }
-  if (line) lines.push(line);
-  return lines.slice(0, 2).join("\n");
-}
-
-function buildCues(segments: TranscriptSegment[], clip: ClipRecord): Cue[] {
-  const cues: Cue[] = [];
-  for (const seg of segments) {
-    const start = Math.max(seg.startSec, clip.startSec);
-    const end = Math.min(seg.endSec, clip.endSec);
-    if (end <= start) continue;
-    cues.push({ start: start - clip.startSec, end: end - clip.startSec, text: seg.text.trim() });
-  }
-  return cues;
-}
-
-function assTime(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  const whole = Math.floor(s);
-  const cs = Math.round((s - whole) * 100);
-  return `${h}:${String(m).padStart(2, "0")}:${String(whole).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
-}
-
-function srtTime(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  const whole = Math.floor(s);
-  const ms = Math.round((s - whole) * 1000);
-  return `${h}:${String(m).padStart(2, "0")}:${String(whole).padStart(2, "0")},${String(ms).padStart(3, "0")}`;
-}
-
-function buildAss(cues: Cue[]): string {
-  const header = `[Script Info]
-Title: Hukora captions
-ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
-WrapStyle: 2
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Hukora,DejaVu Sans,62,&H00F4EFE6,&H00F4EFE6,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,48,48,360,1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-`;
-  const body = cues
-    .map((c) => `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},Hukora,,0,0,0,,${wrapCaption(c.text).replace(/\n/g, "\\N")}`)
-    .join("\n");
-  return header + body + "\n";
-}
-
-function buildSrt(cues: Cue[]): string {
-  return cues
-    .map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${wrapCaption(c.text)}\n`)
-    .join("\n");
-}
-
 
 function venvPython(): string {
   if (process.env.ASR_PYTHON) return process.env.ASR_PYTHON;
@@ -192,7 +108,8 @@ async function renderClipFile(
   const probe = await probeMedia(sourcePath);
   const outName = "clip-9x16.mp4";
   const outPath = path.join(dir, outName);
-  const sub = hasCaptions ? `,subtitles=captions.ass` : "";
+  // cwd is data/exports/<clipId>; fonts are resolved from the repo's bundled set.
+  const sub = hasCaptions ? `,subtitles=captions.ass:fontsdir=../../../public/fonts/captions` : "";
   const S = clip.startSec;
   const E = clip.endSec;
   const voPath = useVoiceover ? path.join(dir, "voiceover.wav") : null;
@@ -275,10 +192,12 @@ export async function runExportJob(jobId: string): Promise<void> {
     const segments = store.transcriptSegments
       .filter((s) => s.videoId === episode.id)
       .sort((a, b) => a.startSec - b.startSec);
-    const cues = buildCues(segments, clip);
+    const style = clip.captionStyle ? normalizeCaptionStyle(clip.captionStyle) : defaultCaptionStyle();
+    clip.captionStyle = style;
+    const cues = buildCaptionCues(segments, clip.startSec, clip.endSec, style);
     const hasCaptions = cues.length > 0;
     if (hasCaptions) {
-      fs.writeFileSync(path.join(dir, "captions.ass"), buildAss(cues), "utf8");
+      fs.writeFileSync(path.join(dir, "captions.ass"), buildAss(cues, style), "utf8");
       fs.writeFileSync(path.join(dir, "captions.srt"), buildSrt(cues), "utf8");
       clip.srtFile = "captions.srt";
     }
@@ -307,7 +226,20 @@ export async function runExportJob(jobId: string): Promise<void> {
         reasons: clip.originalValueReasons ?? [],
       },
       similarityWarning: clip.similarityWarning ?? null,
-      files: { video: outName, srt: clip.srtFile ?? null, poster: clip.posterFile ?? null },
+      captions: {
+        style,
+        wordTimed: cues.some((c) => c.wordTimed),
+        files: {
+          srt: clip.srtFile ?? null,
+          ass: hasCaptions ? "captions.ass" : null,
+        },
+      },
+      files: {
+        video: outName,
+        srt: clip.srtFile ?? null,
+        ass: hasCaptions ? "captions.ass" : null,
+        poster: clip.posterFile ?? null,
+      },
       exportedAt: nowIso(),
     };
     fs.writeFileSync(path.join(dir, "pack.json"), JSON.stringify(pack, null, 2), "utf8");
@@ -324,9 +256,9 @@ export async function runExportJob(jobId: string): Promise<void> {
       "clip.exported",
       "clip",
       clip.id,
-      `Exported “${clip.title}” — 9:16 MP4 (${sizeKb} KB)${hasCaptions ? " with burned captions + SRT" : " (no captions: no transcript overlap)"}, loudnorm −14 LUFS.`,
+      `Exported “${clip.title}” — 9:16 MP4 (${sizeKb} KB)${hasCaptions ? ` with ${style.animation === "word-pop" && cues.some((c) => c.wordTimed) ? "word-animated" : "styled"} captions + SRT/ASS (${style.font})` : " (no captions: no transcript overlap)"}, loudnorm −14 LUFS.`,
     );
-    touch(`Export ready — ${outName} (${sizeKb} KB)${hasCaptions ? " with captions + SRT" : ""}${job.voiceover && clip.voiceoverFile ? " with AI voiceover" : ""}.`);
+    touch(`Export ready — ${outName} (${sizeKb} KB)${hasCaptions ? ` with ${style.font} captions + SRT/ASS` : ""}${job.voiceover && clip.voiceoverFile ? " with AI voiceover" : ""}.`);
   } catch (e) {
     job.status = "failed";
     job.finishedAt = nowIso();

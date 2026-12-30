@@ -1,0 +1,6 @@
+# Python sidecar runtime for lib/asr.ts + lib/render.ts (face_crop.py).
+# Keep OpenCV on 4.10.x: 5.x removed cv2.CascadeClassifier.
+# faster-whisper model weights download into HF_HOME on first transcribe.
+faster-whisper==1.2.1
+numpy>=1.26
+opencv-python-headless==4.10.0.84

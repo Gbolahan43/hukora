@@ -5,6 +5,7 @@ import { suggestMoments } from "@/lib/clips-suggest";
 import { assessOriginalValue, findMostSimilar } from "@/lib/similarity";
 import { generateSourcePoster } from "@/lib/render";
 import { RUBRIC_VERSION, RUBRIC_WEIGHTS } from "@/lib/rubric";
+import { defaultCaptionStyle } from "@/lib/captions";
 import type { ClipRecord, HookVariant, PredictionLog } from "@/lib/ledger-types";
 
 export const dynamic = "force-dynamic";
@@ -97,6 +98,7 @@ export async function POST(
       originalValueStatus: ov.status,
       originalValueReasons: ov.reasons,
       similarityWarning,
+      captionStyle: defaultCaptionStyle(),
       createdAt: at,
     };
     store.clips.push(clip);

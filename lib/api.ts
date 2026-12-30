@@ -28,6 +28,7 @@ import {
 } from "./mock-data";
 import type {
   AuditEntry,
+  CaptionStyle,
   ClipRecord,
   EpisodeWithCounts,
   JobRecord,
@@ -517,6 +518,10 @@ export async function patchClipFields(
   patch: { characterPrompt?: string; scheduledAt?: string | null; approve?: boolean },
 ): Promise<void> {
   await liveFetch(`/api/clips/${clipId}`, { method: "PATCH", body: JSON.stringify(patch) });
+}
+
+export async function updateClipCaptionStyle(clipId: string, captionStyle: CaptionStyle): Promise<void> {
+  await liveFetch(`/api/clips/${clipId}`, { method: "PATCH", body: JSON.stringify({ captionStyle }) });
 }
 
 export async function planStudioScenes(clipId: string): Promise<StudioScene[]> {

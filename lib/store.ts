@@ -18,6 +18,7 @@ import {
 } from "./mock-data";
 import { RUBRIC_VERSION, RUBRIC_WEIGHTS } from "./rubric";
 import { parseTimeToSec } from "./transcript";
+import { defaultCaptionStyle } from "./captions";
 import type {
   AuditEntry,
   ClipRecord,
@@ -87,6 +88,10 @@ function load(): Store {
       attestedBy: "system",
       attestedAt: ep.createdAt,
     };
+  }
+  // Caption Studio backfill: every existing clip gets the Hukora Classic look.
+  for (const clip of store.clips) {
+    clip.captionStyle ??= defaultCaptionStyle();
   }
   g[cacheKey] = store;
   return store;
@@ -223,6 +228,7 @@ function seedStore(): Store {
         framingMode: "two-person-switch",
         status: project.id.includes("25") ? "approved" : "posted",
         createdBy: "sample",
+        captionStyle: defaultCaptionStyle(),
         createdAt: t,
       };
       store.clips.push(rec);

@@ -3,7 +3,9 @@
 Copy-paste prompts for continuing the build with any coding agent (Claude Code, Cursor, etc.).
 Each prompt assumes the agent reads `HANDOVER.md` + `AGENTS.md` first, works in `hukora-web/`,
 and keeps the repo's existing patterns (JSON-store seam, fail-closed key gates, `lib/` adapters,
-`server-http.ts` helpers). Run `npm run typecheck && npm run build` before claiming done.
+`server-http.ts` helpers). Run `npm run typecheck && npm test && npm run build` before claiming done.
+
+> **Status note (2026-12-29):** the local handover is set up, the operator pushed the first commit, Caption Studio (word-animated captions + bundled fonts) is live, the Vitest gate exists (35 tests), and the CI workflow is in the repo. P0's "propose the first slice" list is therefore historical; do not re-add the test runner or workflow. Use P2 to re-verify and P3 only to extend the suite. YouTube links remain metadata-only — never add a downloader.
 
 ---
 
@@ -41,19 +43,19 @@ You are taking over the Hukora app in this workspace (`hukora-web/`, with siblin
 >
 > Work one slice at a time. Before coding, give a short plan: files to change, expected cost, what you need from me. Test with a real file, show the result (file/key lines), then stop for approval. Verify current official API docs before integrating anything — never guess parameters or prices. Update `README.md`/`HANDOVER.md` in the same change; label planned work as planned.
 >
-> Gates before "done": `npm run typecheck` and `npm run build` green, plus a live smoke of every touched path. Restart the server after `.env.local` edits, store-schema changes, or external store edits (server caches the store in memory).
+> Gates before "done": `npm run typecheck`, `npm test`, and `npm run build` green, plus a live smoke of every touched path. Restart the server after `.env.local` edits, store-schema changes, or external store edits (server caches the store in memory).
 
 ---
 
 ## P2 — Verify-anything smoke test
 
-> Run the smoke suite against the running server and report pass/fail per line: `npm run typecheck` (exit 0), `npm run build` (exit 0), `curl -s localhost:3000/api/health` (ok:true), HTTP 200 on `/app/scorecard`, `/app/calendar`, `/app/radar`. Then one pipeline touch: pick the newest episode in the store, run suggest-clips if it has none, and show the top clip's predicted vs actual retention from `/api/scorecard`. Do not fix anything — report only.
+> Run the smoke suite against the running server and report pass/fail per line: `npm run typecheck` (exit 0), `npm test` (exit 0), `npm run build` (exit 0), `curl -s localhost:3000/api/health` (ok:true), HTTP 200 on `/app/scorecard`, `/app/calendar`, `/app/radar`. Then one pipeline touch: pick the newest episode in the store, run suggest-clips if it has none, and show the top clip's predicted vs actual retention from `/api/scorecard`. Do not fix anything — report only.
 
 ---
 
-## P3 — Add a real test gate (Vitest, pure libs first) — P1 backlog
+## P3 — Extend the real test gate (Vitest, pure libs first)
 
-> Add real unit tests using Vitest (no mocks of the code under test, no placeholder assertions). Cover the pure, deterministic libs first: `lib/similarity.ts` (hook-similarity threshold behavior at 0.5/0.65 boundaries; `assessOriginalValue` pass/fail cases incl. the "captions-only" fail), `lib/transcript.ts` (SRT/VTT round-trip, timestamps), `lib/digest.ts` (stats math on a fixed fixture store), `lib/script-studio.ts` drafting helpers. Add `"test": "vitest run"` to package.json. Every test must be able to fail — prove it by temporarily breaking one assertion during development (then revert). Keep the suite under 60s. Report: number of tests, runtime, and any bugs they surface. Update HANDOVER §4 scores honestly (testing 1→2 only if the suite genuinely runs).
+> The first Vitest gate is live (`npm test`, currently 35 tests covering `similarity`, `transcript`, `digest`, `script-studio` drafting, `clips-suggest`, and `captions`). Extend it with new real unit tests (no mocks of the code under test, no placeholder assertions) whenever a pure lib gains behavior. Every test must be able to fail — prove it by temporarily breaking one assertion during development (then revert). Keep the suite under 60s. Report: number of tests, runtime, and any bugs they surface. Update HANDOVER §4 scores honestly.
 
 ---
 
@@ -82,7 +84,7 @@ You are taking over the Hukora app in this workspace (`hukora-web/`, with siblin
 
 ## P7 — CI + git hygiene (P0)
 
-> Set up GitHub Actions CI mirroring local gates exactly: `npm ci` → `npm run typecheck` → `npm run build` (and Vitest once P3 lands). CI must fail if typecheck or build fails — no `continue-on-error`, no skipped steps. Add/verify `.gitignore` covers `.env.local`, `node_modules/`, `.next/`, `data/uploads/`, `data/exports/`, `asr-runtime/`. Verify `git ls-files` shows no secrets or media. Add branch protection note (required status checks) to HANDOVER. Do not deploy from CI yet — Phase 1 deploy is separate (HANDOVER §10).
+> The CI workflow exists at `.github/workflows/ci.yml` and mirrors the local gates: `npm ci` → `npm run typecheck` → `npm test` → `npm run build`. Push it, confirm it passes, then enable branch protection with the CI check required. CI must fail if typecheck, tests or build fails — no `continue-on-error`, no skipped steps. Add/verify `.gitignore` covers `.env.local`, `node_modules/`, `.next/`, `data/uploads/`, `data/exports/`, `asr-runtime/`. Verify `git ls-files` shows no secrets or media. Do not deploy from CI yet — Phase 1 deploy is separate (HANDOVER §10).
 
 ---
 
@@ -94,7 +96,7 @@ You are taking over the Hukora app in this workspace (`hukora-web/`, with siblin
 
 ## P9 — Per-slice workflow (generic, reuse for every new slice)
 
-> Slice goal: [describe]. Before coding: plan (files, cost, needs from me) and stop for approval. Implement in repo patterns: route validates + delegates to `lib/`; business rule in lib; persistence via `store.ts` only; external services via adapters; key-gated features fail closed with 501 + setup steps. Test with a real file end-to-end; show me the created file path + key output lines (job ids, sizes, scores). Gates: `npm run typecheck` + `npm run build` green; restart server if store/env changed. Update README changelog + HANDOVER status in the same change. If a shortcut would break a standing rule (rights, original value, approval, no-ripping), stop and surface it instead of working around it.
+> Slice goal: [describe]. Before coding: plan (files, cost, needs from me) and stop for approval. Implement in repo patterns: route validates + delegates to `lib/`; business rule in lib; persistence via `store.ts` only; external services via adapters; key-gated features fail closed with 501 + setup steps. Test with a real file end-to-end; show me the created file path + key output lines (job ids, sizes, scores). Gates: `npm run typecheck` + `npm test` + `npm run build` green; restart server if store/env changed. Update README changelog + HANDOVER status in the same change. If a shortcut would break a standing rule (rights, original value, approval, no-ripping), stop and surface it instead of working around it.
 
 ---
 

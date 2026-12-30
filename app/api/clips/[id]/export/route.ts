@@ -26,7 +26,14 @@ export async function POST(
     return jsonError("Rights not recorded for this episode — Rule 1 blocks rendering.", 422, "rights_required");
   }
   if (!episode.storedFileName) {
-    return jsonError("No source file attached to this episode yet.", 422, "upload_required");
+    const youtube = episode.sourceType === "youtube" || episode.external?.provider === "youtube";
+    return jsonError(
+      youtube
+        ? "No source file for this YouTube episode. Export the original from YouTube Studio (if you own it), attach it here, then export — links are metadata-only (Rule 2)."
+        : "No source file attached to this episode yet.",
+      422,
+      "upload_required",
+    );
   }
   const active = store.jobs.find(
     (j) => j.type === "export" && j.clipId === clip.id && (j.status === "queued" || j.status === "running"),

@@ -8,8 +8,9 @@
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { attachEpisodeFile, draftClipScript, exportClip, generateStudio, getEpisodeDetail, getJob, markClipPosted, patchClipFields, patchClipScript, planStudioScenes, renderStudioDraft, saveTranscript, selectClipHook, synthesizeClipVoiceover, startTranscription, suggestClips, updateClipTiming } from "@/lib/api";
-import type { ClipRecord, JobRecord, ScriptRecord, SourceVideo, StudioScene, TranscriptSegment } from "@/lib/ledger-types";
+import { attachEpisodeFile, draftClipScript, exportClip, generateStudio, getEpisodeDetail, getJob, markClipPosted, patchClipFields, patchClipScript, planStudioScenes, renderStudioDraft, saveTranscript, selectClipHook, synthesizeClipVoiceover, startTranscription, suggestClips, updateClipCaptionStyle, updateClipTiming } from "@/lib/api";
+import { CAPTION_FONTS, CAPTION_PRESETS, DEFAULT_CAPTION_STYLE, captionFont } from "@/lib/captions";
+import type { CaptionStyle, ClipRecord, JobRecord, ScriptRecord, SourceVideo, StudioScene, TranscriptSegment } from "@/lib/ledger-types";
 import { parseTimeToSec, secToClock } from "@/lib/transcript";
 import { Toast } from "../../../components/shared";
 import { cn } from "../../../components/cn";
@@ -212,6 +213,15 @@ function EditorInner() {
                     Metadata only — we never download from {episode.external.provider} links. Attach the original
                     file you recorded (or have written permission for) to probe, transcribe and clip it.
                   </p>
+                  {episode.external.provider === "youtube" && (
+                    <p className="mt-2 text-xs leading-relaxed text-fog">
+                      For a video you own, export the original from{" "}
+                      <a href="https://studio.youtube.com" target="_blank" rel="noreferrer" className="font-semibold text-ivory underline decoration-signal underline-offset-4">
+                        YouTube Studio
+                      </a>{" "}
+                      (Content → Download, where available), then attach that file here. A YouTube link alone cannot produce clips — Rule 2 forbids downloading from YouTube.
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <input
                       type="file"
@@ -398,6 +408,7 @@ function EditorInner() {
         clips={clips}
         scripts={scripts}
         segmentCount={segments.length}
+        wordTimed={segments.some((s) => (s.words?.length ?? 0) > 0)}
         reload={() => void load()}
         toast={showToast}
       />
@@ -411,6 +422,7 @@ function ClipsPanel({
   clips,
   scripts,
   segmentCount,
+  wordTimed,
   reload,
   toast,
 }: {
@@ -418,6 +430,7 @@ function ClipsPanel({
   clips: ClipRecord[];
   scripts: ScriptRecord[];
   segmentCount: number;
+  wordTimed: boolean;
   reload: () => void;
   toast: (m: string) => void;
 }) {
@@ -430,10 +443,15 @@ function ClipsPanel({
   const [charDrafts, setCharDrafts] = useState<Record<string, string>>({});
   const [scheduleDrafts, setScheduleDrafts] = useState<Record<string, string>>({});
   const [scenesById, setScenesById] = useState<Record<string, StudioScene[]>>({});
+  const [captionStyles, setCaptionStyles] = useState<Record<string, CaptionStyle>>({});
+  const [captionBusy, setCaptionBusy] = useState<string | null>(null);
 
   const sorted = [...clips].sort((a, b) => b.predictedScore - a.predictedScore);
   const draftFor = (c: ClipRecord) =>
     drafts[c.id] ?? { start: secToClock(c.startSec), end: secToClock(c.endSec) };
+  const captionStyleFor = (c: ClipRecord) => captionStyles[c.id] ?? c.captionStyle ?? DEFAULT_CAPTION_STYLE;
+  const captionDirty = (c: ClipRecord) =>
+    JSON.stringify(captionStyleFor(c)) !== JSON.stringify(c.captionStyle ?? DEFAULT_CAPTION_STYLE);
 
   async function suggest() {
     setBusyId("suggest");
@@ -469,6 +487,25 @@ function ClipsPanel({
       toast(e instanceof Error ? e.message : "Couldn’t save times.");
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function saveCaptionStyle(c: ClipRecord) {
+    const style = captionStyleFor(c);
+    setCaptionBusy(c.id);
+    try {
+      await updateClipCaptionStyle(c.id, style);
+      setCaptionStyles((prev) => {
+        const next = { ...prev };
+        delete next[c.id];
+        return next;
+      });
+      toast(`Caption style saved for “${c.title}” — re-export to burn it in.`);
+      reload();
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Couldn’t save caption style.");
+    } finally {
+      setCaptionBusy(null);
     }
   }
 
@@ -664,7 +701,7 @@ function ClipsPanel({
           <h2 className="font-display-serif text-3xl">Clips</h2>
           <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-fog">
             Ranked moments with reasons — predictions are logged now, before anything posts. Trim the in/out
-            points, then export 9:16 with burned-in captions.
+            points, then export 9:16 with burned-in animated captions.
           </p>
         </div>
         <button
@@ -837,6 +874,15 @@ function ClipsPanel({
                     </p>
                   )}
                 </div>
+                <CaptionStudio
+                  clip={c}
+                  style={captionStyleFor(c)}
+                  dirty={captionDirty(c)}
+                  busy={captionBusy === c.id}
+                  wordTimed={wordTimed}
+                  onChange={(next) => setCaptionStyles((prev) => ({ ...prev, [c.id]: next }))}
+                  onSave={() => void saveCaptionStyle(c)}
+                />
                 <div className="mt-4 flex flex-wrap items-end gap-3">
                   <p className="text-sm text-fog">
                     Status: <span className="font-bold text-ivory">{c.status}</span>
@@ -928,17 +974,25 @@ function ClipsPanel({
                 </div>
                 {jobMsg[c.id] && <p className="mt-3 text-sm text-fog">{jobMsg[c.id]}</p>}
                 {c.exportStatus === "ready" && (
-                  <p className="mt-3 text-sm">
+                  <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                     <a href={`/api/exports/${c.id}/clip-9x16.mp4`} target="_blank" rel="noreferrer" className="font-semibold text-ivory underline decoration-signal underline-offset-4">
-                      Watch / download MP4
+                      Watch MP4
+                    </a>
+                    <a href={`/api/exports/${c.id}/clip-9x16.mp4?download=1`} className="font-semibold text-fog transition-colors hover:text-ivory">
+                      Download MP4
                     </a>
                     {c.srtFile && (
-                      <a href={`/api/exports/${c.id}/captions.srt`} className="ml-4 font-semibold text-fog transition-colors hover:text-ivory">
+                      <a href={`/api/exports/${c.id}/captions.srt`} className="font-semibold text-fog transition-colors hover:text-ivory">
                         captions.srt
                       </a>
                     )}
+                    {c.srtFile && (
+                      <a href={`/api/exports/${c.id}/captions.ass`} className="font-semibold text-fog transition-colors hover:text-ivory">
+                        captions.ass
+                      </a>
+                    )}
                     {c.packFile && (
-                      <a href={`/api/exports/${c.id}/pack.json`} target="_blank" rel="noreferrer" className="ml-4 font-semibold text-fog transition-colors hover:text-ivory">
+                      <a href={`/api/exports/${c.id}/pack.json`} target="_blank" rel="noreferrer" className="font-semibold text-fog transition-colors hover:text-ivory">
                         export-pack.json
                       </a>
                     )}
@@ -950,6 +1004,252 @@ function ClipsPanel({
         </ul>
       )}
     </section>
+  );
+}
+
+function CaptionStudio({
+  clip,
+  style,
+  dirty,
+  busy,
+  wordTimed,
+  onChange,
+  onSave,
+}: {
+  clip: ClipRecord;
+  style: CaptionStyle;
+  dirty: boolean;
+  busy: boolean;
+  wordTimed: boolean;
+  onChange: (next: CaptionStyle) => void;
+  onSave: () => void;
+}) {
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const previewWords = useMemo(
+    () =>
+      (clip.selectedHook ?? clip.hookVariants?.[0] ?? clip.title)
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 7),
+    [clip.hookVariants, clip.selectedHook, clip.title],
+  );
+  const font = captionFont(style.font);
+  const rendering = clip.exportStatus === "rendering";
+
+  useEffect(() => {
+    if (style.animation !== "word-pop") {
+      setPreviewIndex(0);
+      return;
+    }
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      setPreviewIndex((i) => (i + 1) % Math.max(1, previewWords.length));
+    }, 620);
+    return () => clearInterval(timer);
+  }, [previewWords.length, style.animation]);
+
+  const activeWord = style.animation === "word-pop" ? previewIndex % Math.max(1, previewWords.length) : -1;
+
+  return (
+    <details className="mt-4 rounded-2xl bg-night p-4 ring-1 ring-hairline" open>
+      <summary className="cursor-pointer select-none text-sm font-bold">
+        Caption Studio
+        <span className="ml-2 font-semibold text-fog">
+          {font.label} · {style.animation === "word-pop" ? "word-pop" : style.animation}
+        </span>
+      </summary>
+      <div className="mt-4 grid gap-4 sm:grid-cols-[176px_1fr]">
+        <div className="relative mx-auto aspect-[9/16] w-[176px] overflow-hidden rounded-2xl bg-night-2 ring-1 ring-hairline sm:mx-0">
+          {clip.posterFile && (
+            // eslint-disable-next-line @next/next/no-img-element -- local export thumbnail
+            <img src={`/api/exports/${clip.id}/poster.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/25" />
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-black/60 px-2 py-1 text-[9px] font-bold tracking-[0.14em] text-white">
+            LIVE PREVIEW
+          </span>
+          <div
+            className={cn(
+              "absolute inset-x-0 flex justify-center px-3",
+              style.position === "center" ? "inset-y-0 items-center" : "bottom-0 items-end pb-8",
+            )}
+          >
+            <p
+              className="max-w-[90%] text-center leading-[1.05]"
+              style={{
+                color: style.primaryColor,
+                fontFamily: font.cssFamily,
+                fontSize: Math.max(16, Math.round(style.fontSize / 3.4)),
+                fontWeight: style.bold ? 700 : 400,
+                fontStyle: style.italic ? "italic" : "normal",
+                textTransform: style.uppercase ? "uppercase" : "none",
+                WebkitTextStroke: `${Math.max(0.5, style.outlineWidth / 3)}px ${style.outlineColor}`,
+                paintOrder: "stroke fill",
+                textShadow: `0 ${Math.max(1, style.shadow / 2)}px ${Math.max(1, style.shadow * 1.5)}px rgba(0,0,0,.65)`,
+              }}
+            >
+              {previewWords.map((word, index) => (
+                <span
+                  key={`${word}-${index}`}
+                  style={{
+                    display: "inline-block",
+                    marginRight: "0.24em",
+                    color: index === activeWord ? style.highlightColor : style.primaryColor,
+                    transform: index === activeWord ? "scale(1.08)" : "scale(1)",
+                    transition: "color 120ms ease, transform 120ms ease",
+                  }}
+                >
+                  {word}
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
+        <fieldset disabled={busy || rendering} className="min-w-0 space-y-4 border-0 p-0">
+          <div>
+            <p className="text-[11px] font-bold tracking-[0.14em] text-fog">PRESET</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {CAPTION_PRESETS.map((preset) => {
+                const selected = style.preset === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    title={preset.description}
+                    onClick={() => onChange({ ...preset.style })}
+                    className={cn(
+                      "min-h-9 rounded-full px-3 text-xs font-bold transition-colors",
+                      selected ? "bg-signal text-white" : "text-fog ring-1 ring-hairline hover:ring-ivory",
+                    )}
+                  >
+                    {preset.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-[11px] font-bold tracking-[0.14em] text-fog">FONT</span>
+              <select
+                aria-label={`Caption font for ${clip.title}`}
+                className={cn(inputCls, "mt-1")}
+                value={style.font}
+                onChange={(e) => onChange({ ...style, font: e.target.value as CaptionStyle["font"] })}
+              >
+                {CAPTION_FONTS.map((option) => (
+                  <option key={option.id} value={option.id}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-[11px] font-bold tracking-[0.14em] text-fog">MOTION</span>
+              <select
+                aria-label={`Caption motion for ${clip.title}`}
+                className={cn(inputCls, "mt-1")}
+                value={style.animation}
+                onChange={(e) => onChange({ ...style, animation: e.target.value as CaptionStyle["animation"] })}
+              >
+                <option value="word-pop">Word pop — moving colour</option>
+                <option value="fade">Cinematic fade</option>
+                <option value="none">Static</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="text-[11px] font-bold tracking-[0.14em] text-fog">SIZE</span>
+              <div className="mt-2 flex items-center gap-3">
+                <input
+                  aria-label={`Caption size for ${clip.title}`}
+                  type="range"
+                  min={44}
+                  max={104}
+                  step={2}
+                  value={style.fontSize}
+                  onChange={(e) => onChange({ ...style, fontSize: Number(e.target.value) })}
+                  className="w-full accent-[#FF3B1F]"
+                />
+                <span className="w-8 text-right text-xs font-bold text-fog">{style.fontSize}</span>
+              </div>
+            </label>
+            <label className="block">
+              <span className="text-[11px] font-bold tracking-[0.14em] text-fog">POSITION</span>
+              <select
+                aria-label={`Caption position for ${clip.title}`}
+                className={cn(inputCls, "mt-1")}
+                value={style.position}
+                onChange={(e) => onChange({ ...style, position: e.target.value as CaptionStyle["position"] })}
+              >
+                <option value="lower">Lower third</option>
+                <option value="center">Centre</option>
+              </select>
+            </label>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {([
+              ["primaryColor", "TEXT"],
+              ["highlightColor", "MOVING ACCENT"],
+              ["outlineColor", "OUTLINE"],
+            ] as const).map(([key, label]) => (
+              <label key={key} className="block">
+                <span className="text-[11px] font-bold tracking-[0.14em] text-fog">{label}</span>
+                <div className="mt-1 flex items-center gap-2">
+                  <input
+                    type="color"
+                    aria-label={`${label} colour for ${clip.title}`}
+                    value={style[key]}
+                    onChange={(e) => onChange({ ...style, [key]: e.target.value.toUpperCase() })}
+                    className="h-9 w-11 cursor-pointer rounded-lg border-0 bg-transparent p-0"
+                  />
+                  <span className="font-mono text-[11px] text-fog">{style[key]}</span>
+                </div>
+              </label>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {([
+              ["uppercase", "Uppercase"],
+              ["bold", "Bold"],
+              ["italic", "Italic"],
+            ] as const).map(([key, label]) => (
+              <label key={key} className="inline-flex items-center gap-2 text-sm text-fog">
+                <input
+                  type="checkbox"
+                  checked={style[key]}
+                  onChange={(e) => onChange({ ...style, [key]: e.target.checked })}
+                  className="h-4 w-4 accent-[#FF3B1F]"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          {style.animation === "word-pop" && !wordTimed && (
+            <p className="text-xs leading-relaxed text-amber-400">
+              No word timings yet for this episode — the export falls back to a soft fade until Whisper has word-level timestamps.
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              disabled={busy || rendering || !dirty}
+              onClick={onSave}
+              className="min-h-11 rounded-full bg-signal px-4 text-sm font-bold text-white transition-colors hover:bg-signal-ink disabled:opacity-50"
+            >
+              {busy ? "Saving caption style…" : dirty ? "Save caption style" : "Caption style saved"}
+            </button>
+            {dirty && clip.exportStatus === "ready" && (
+              <span className="text-xs text-amber-400">Saving will invalidate the current export; re-export to burn it in.</span>
+            )}
+            {rendering && <span className="text-xs text-amber-400">Rendering — caption edits unlock when the export finishes.</span>}
+          </div>
+          <p className="text-xs leading-relaxed text-fog">
+            Web preview approximates the burn-in. The MP4 is the source of truth; SRT stays plain text, while the animated
+            styling is carried by the MP4 and downloadable <span className="font-semibold text-ivory">captions.ass</span>.
+          </p>
+        </fieldset>
+      </div>
+    </details>
   );
 }
 

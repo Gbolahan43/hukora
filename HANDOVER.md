@@ -1,13 +1,13 @@
 # Hukora — Handover
 
-_Last updated: 2026-12-28 · Status: **Slices 1–7 built and live-tested · `next build` ✅ exit 0 · production server runs on :3000**_
+_Last updated: 2026-12-30 · Status: **Slices 1–7 + Caption Studio built and live-tested · `npm test` 35/35 ✅ · `next build` ✅ exit 0 · Docker image builds/runs full pipeline ✅ · Oracle Always Free deployment artifacts ready; account/VM provisioning pending**_
 _Companion docs: `README.md` (changelog + run notes) · `AGENTS.md` (agent contract) · `prompts.md` (copy-paste prompts for agents)._
 
 ## 1. What this project is
 
 **Hukora** — "one place to find an idea, make the Short, post it, and find out whether the prediction was right."
 
-Pipeline: ingest a long video (upload / Drive / Vimeo / YouTube-link) → transcribe (Whisper) → transcript editor → suggest ranked clips with reasons → operator trims → export 9:16 MP4 with burned captions + SRT + export pack → Script Studio original-value layer (script + optional Piper voiceover) → Video Studio scenes (local draft frames now, FLUX stills when keyed) → approve → schedule → mark posted → results (manual or YouTube API) → **Prediction-vs-Reality scorecard** → weekly digest. North star: **median actual retention trending up**. The clip ledger (append-only, rubric-versioned, predictions logged *before* posting) is the moat.
+Pipeline: ingest a long video (upload / Drive / Vimeo / YouTube-link) → transcribe (Whisper) → transcript editor → suggest ranked clips with reasons → operator trims → Caption Studio (word-animated captions, bundled fonts, colours) → export 9:16 MP4 with SRT/ASS + export pack → Script Studio original-value layer (script + optional Piper voiceover) → Video Studio scenes (local draft frames now, FLUX stills when keyed) → approve → schedule → mark posted → results (manual or YouTube API) → **Prediction-vs-Reality scorecard** → weekly digest. North star: **median actual retention trending up**. The clip ledger (append-only, rubric-versioned, predictions logged *before* posting) is the moat.
 
 **Seven standing rules (Master Prompt — enforce in code, never silently violate):**
 1. **Rights first** — clip only own / written-permission video; `rights` + proof + attestation on every source. No rights, no render.
@@ -22,19 +22,20 @@ Pipeline: ingest a long video (upload / Drive / Vimeo / YouTube-link) → transc
 
 | Layer | Choice | Notes |
 |---|---|---|
-| Framework | **Next.js 15.3** (App Router) + **React 19** + **TypeScript 5** (strict) | One app: landing `/`, `/a`, `/b`, product `/app/*`, API `/api/*` |
+| Framework | **Next.js 15.5** (App Router) + **React 19** + **TypeScript 5** (strict) | One app: landing `/`, `/a`, `/b`, product `/app/*`, API `/api/*` |
 | Styling | **Tailwind CSS v4** (`@tailwindcss/postcss`), custom theme in `app/globals.css` | Warm-black `#0B0A09`, ivory `#F4EFE6`, signal `#FF3B1F`. Geist (UI) + Instrument Serif (display only), self-hosted in `public/fonts/` |
 | Motion | `motion` (Framer Motion successor) + `lenis` (landing only) | App screens intentionally calm |
 | API | Next.js route handlers, JSON; PIN middleware (`middleware.ts`, active when `HUKORA_OPERATOR_PIN` set) | No separate backend service |
 | Data | **JSON file store** `data/hukora-store.json` (atomic writes, `lib/store.ts`) | Single-operator implementation. Postgres is the Phase-2 swap (see §10) |
 | Jobs | In-process async jobs persisted in store `jobs[]`, polled via `/api/jobs/:id` | No Redis/queue yet (Phase 2: SQS/worker) |
-| Media | **FFmpeg** static build (`bin/ffmpeg.xz` → extracted; or `$FFMPEG_PATH`/PATH) | 9:16 reframe, ASS burned captions, loudnorm −14 LUFS |
+| Media | **FFmpeg** static build (`bin/ffmpeg.xz` → extracted; or `$FFMPEG_PATH`/PATH) | 9:16 reframe, word-animated ASS captions with bundled fonts, loudnorm −14 LUFS |
 | ASR | **faster-whisper** (Python venv `../asr-runtime/.venv`, model `base` CPU) | `lib/asr.ts` + `lib/asr_whisper.py` (stdlib-`wave` loader — see §9) |
 | TTS | **Piper** (system `python3 -m piper`), voice `../asr-runtime/piper/voice.onnx` | Script Studio voiceover |
 | Face detect | **OpenCV 4.10** Haar cascade (`lib/face_crop.py`) | Talking-head crop; missing cv2 → center-crop fallback |
-| External APIs (all key-gated, fail-closed) | Google Drive v3 · YouTube Data/oEmbed · Vimeo · BFL FLUX · AWS SES (digest) | Keys server-side in `.env.local` only — never browser, never repo |
-| Tests | ❌ none yet (typecheck + build are the current gates) | P1 backlog, §4/§12 |
-| CI | ❌ none yet | P1 backlog |
+| External APIs (all key-gated, fail-closed) | Google Drive v3 · YouTube Data/oEmbed · Vimeo · BFL FLUX · AWS SES (digest) · **planned:** DeepSeek + Anthropic Claude | Keys server-side in `.env.local` only — never browser, never repo. AI keys are placeholders until the adapter slice |
+| Tests | ✅ **Vitest 5.1.2 — 35 tests** (`npm test`) | Pure-lib unit gate: similarity/Rule 3, transcript, digest, script drafting, moment suggestions, caption engine |
+| Deployment | **Docker Compose + Caddy → Oracle Cloud Always Free Ampere** | All-in-one image (Node + FFmpeg + Python/Whisper/Piper); 2 OCPU/12 GB VM; `/opt/hukora/data` persisted; TLS via Caddy; runbook: `deploy/oracle/README.md` |
+| CI | ✅ GitHub Actions workflow (`.github/workflows/ci.yml`) | `npm ci` → typecheck → test → build on push to `main` + PRs; branch protection required-check setup is still manual on GitHub |
 
 Sibling runtime (outside this repo dir, needed to run): `../asr-runtime/` (`.venv/`, `models/`, `piper/`). Pins in `../asr-runtime/runtime-requirements.txt` (recreated 2026-12-28).
 
@@ -54,10 +55,11 @@ lib/
   importers.ts            Drive/Vimeo/YouTube official-API importers (no video bytes from YT/Vimeo URLs)
   media.ts                ffprobe-less probe + 16kHz extraction + ffmpeg resolution
   asr.ts / asr_whisper.py Whisper job runner (wave→numpy path; speaker labels manual pending diarization)
-  transcript.ts           SRT/VTT parse + serialize, timecode helpers
+  transcript.ts           SRT/VTT parse + timecode helpers
+  captions.ts             Caption Studio: presets/validation, word-timed chunks, animated ASS + SRT
   clips-suggest.ts        deterministic moment ranking (factors + reasons + hook variants)
   similarity.ts           text/hook similarity (Rule 4) + original-value assessment (Rule 3)
-  render.ts               FFmpeg export (reframes, captions, loudnorm), poster + pack.json, export jobs
+  render.ts               FFmpeg export (reframes, word-animated captions, loudnorm), poster + pack.json, export jobs
   script-studio.ts        script drafts, Piper TTS, voiceover jobs
   video-studio.ts         scene planning, draft-frame renderer, FLUX stitch (rides lib/flux.ts)
   flux.ts                 BFL FLUX1.1 adapter (501 without BFL_API_KEY)
@@ -70,10 +72,15 @@ data/
   hukora-store.json       live store (seeded demo workspace + operator test data) — committed for continuity
   uploads/<episodeId>/    source media + audio-16k.wav        (git-ignored)
   exports/<clipId>/       clip-9x16.mp4, captions.{srt,ass}, poster.jpg, pack.json, voiceover.wav, scene-*, studio-*.mp4 (git-ignored)
+public/fonts/captions/    bundled OFL caption fonts (Geist, Instrument Serif, Bebas Neue) + licenses/
+tests/                    Vitest pure-lib tests (35)
+Dockerfile                Node + FFmpeg + Python/Whisper/Piper all-in-one image
+docker-compose.yml        Hukora + Caddy, persistent data mount, health gate
+deploy/oracle/            Oracle Always Free setup script, Caddyfile, full runbook
 middleware.ts             PIN gate for /ops + /api/ops when HUKORA_OPERATOR_PIN set
 ```
 
-**Data flow (happy path):** `/ops` upload or import → `episodes` row + rights → transcribe job (ffmpeg extract → Whisper → segments+words) → editor (relabel/edit) → suggest-clips (rubric scores, HookVariants, PredictionLog, Rule3/Rule4 verdicts, posters) → operator trims/selects hook → export job (FFmpeg 9:16 + pack) → Script Studio (draft/approve/voiceover) → Video Studio (scenes/draft/FLUX) → approve clip → schedule → mark posted (PlatformPost) → results snapshots → ledger/scorecard/digest read the same append-only store.
+**Data flow (happy path):** `/ops` upload or import → `episodes` row + rights → transcribe job (ffmpeg extract → Whisper → segments+words) → editor (relabel/edit) → suggest-clips (rubric scores, HookVariants, PredictionLog, Rule3/Rule4 verdicts, posters) → operator trims/selects hook → Caption Studio style → export job (FFmpeg 9:16 + animated ASS + SRT/ASS + pack) → Script Studio (draft/approve/voiceover) → Video Studio (scenes/draft/FLUX) → approve clip → schedule → mark posted (PlatformPost) → results snapshots → ledger/scorecard/digest read the same append-only store.
 
 **Boundary rules:** routes validate + delegate; business rules live in `lib/`; persistence only through `store.ts`; external APIs only through adapter modules (`importers.ts`, `flux.ts`, `youtube.ts`); nothing in `lib/` may import from `app/`; server secrets never reach client components (all keys read in route/lib server code only).
 
@@ -86,17 +93,17 @@ Repo classification (per skill): **one repo, one service, real business rules** 
 | Reproducibility & local dev (12) | 2 | `npm ci` + documented runbook (§5) works; Python runtime pinned in `runtime-requirements.txt`; ffmpeg via PATH or bundled xz. Remaining: no doctor script |
 | Architecture & boundaries (15) | 2 | Clear seams (§3); dependency direction by convention only, no automated check |
 | Config & secrets (10) | 2 | `.env.example` complete; fail-closed 501s; `.env.local` git-ignored. Config untyped (scattered `process.env`) |
-| Testing & quality gates (18) | 1 | `npm run typecheck` + `next build` are real, failing-capable gates ✅. **No test runner/tests** ❌ |
-| CI/CD & release (15) | 0 | No CI, no remote yet (git initialized locally 2026-12-28). Manual deploy |
+| Testing & quality gates (18) | 2 | `npm run typecheck` + `next build` are real, failing-capable gates ✅. **Vitest gate live: 35 tests across 6 pure-lib files** (`npm test`, ~0.5 s) ✅. Failures demonstrated during development; no skipped suites/placeholders |
+| CI/CD & release (15) | 2 | Remote origin + first push ✅; GitHub Actions workflow covers `npm ci`, typecheck, tests and build on main/PRs. Branch protection/required checks still manual; deploy manual |
 | Security & supply chain (10) | 1 | Lockfile committed; PIN gate; keys server-side only. No scanning, no SBOM |
 | Observability & ops (10) | 1 | `/api/health` (liveness), audit log in store. No readiness split, metrics, or correlation IDs |
 | Docs & decisions (10) | 2 | README slice changelog = decision history; HANDOVER/AGENTS/prompts added 2026-12-28. API docs = §7 table (keep in sync) |
 
-Weighted ≈ **41/100 rising** ("demo-grade → promising" boundary) — the score reflects *process* maturity for a team setting, not product function: every pipeline slice is live-verified (§8). **Hard-failure check:** no committed secrets ✅, no auth bypass in single-operator model ✅ (PIN), no stub tests passed off as gates ✅ (none exist — absence is stated, not disguised).
+Weighted ≈ **53/100 rising** ("demo-grade → promising" boundary) — the score reflects *process* maturity for a team setting, not product function: every pipeline slice is live-verified (§8). **Hard-failure check:** no committed secrets ✅, no auth bypass in single-operator model ✅ (PIN), no stub tests passed off as gates ✅ (35 real tests, failure demonstrated during development).
 
 **Backlog by severity:**
-- **P0 (do first):** push git remote + branch protection; add CI (typecheck+build on PR — must be able to fail); never commit `.env.local`/`data/uploads`/`data/exports` (git-ignored ✅ verify with `git ls-files`).
-- **P1:** test runner (Vitest) for pure libs first — `similarity`, `clips-suggest`, `script-studio` drafting, `digest`, `transcript` (fast, isolated, no placeholder asserts); integration smoke against `/api/health` + one export; typed config module (`lib/config.ts`) validating env at startup; liveness vs readiness (`/api/health?ready=` checks ffmpeg/venv/key presence); requirements lock for Python (`pip freeze` into `runtime-requirements.txt`).
+- **P0 (do first):** enable branch protection + require the CI check on GitHub (workflow is in repo). Remote origin and first push are done. Never commit `.env.local`/`data/uploads`/`data/exports` (git-ignored ✅ verify with `git ls-files`).
+- **P1:** integration smoke against `/api/health` + one export; typed config module (`lib/config.ts`) validating env at startup; liveness vs readiness (`/api/health?ready=` checks ffmpeg/venv/key presence); requirements lock for Python (`pip freeze` into `runtime-requirements.txt`). Pure-lib Vitest coverage is live (35 tests).
 - **P2:** container build (non-root, pinned base) for Phase-1 deploy; structured logs; ADRs folder if/when Postgres decision is executed; diarization adapter.
 
 ## 5. Runbook
@@ -114,18 +121,23 @@ python3 -m pip install piper-tts   # system python (voiceover); voice.onnx + .js
 # 4) run
 npm run dev        # http://localhost:3000
 npm run build && npm run start   # production :3000
-npm run typecheck  # gate — must pass before any "done" claim
+npm run typecheck  # REQUIRED gate — must pass before any "done" claim
+npm test           # REQUIRED gate — Vitest (35 pure-lib tests)
 ```
 
 > **Workspace slimmed for handover (2026-12-28, 445 MB → ~18 MB):** the Whisper model caches, Piper voice, bundled FFmpeg, and test uploads/exports were removed as regenerable. To restore full media features locally: install FFmpeg (`apt install ffmpeg` / `brew install ffmpeg`, or place a static build at `bin/ffmpeg.xz`); Whisper `base`/`tiny` models auto-download on first transcribe (~215 MB into the HF cache — point `HF_HOME`/`ASR_MODEL` as needed); download any en_US *medium* Piper voice (`voice.onnx` + `.json`, e.g. `en_US-lessac-medium` from rhasspy/piper-voices) to `../asr-runtime/piper/voice.onnx`. The app boots and all UI/ledger features work without them; only transcribe/export/voiceover wait on downloads.
+>
+> **Local Windows dev note (verified 2026-12-29):** Windows venvs put Python at `.venv\Scripts\python.exe` (not `.venv/bin/python`) and the default Python install exposes `python.exe`, not `python3`. The running local `.env.local` therefore sets `ASR_PYTHON` + `FFMPEG_PATH` and the sidecar has a local `python3.exe` shim on the dev-server PATH so Piper's `python3 -m piper` call works. The deployed target remains Linux; do not encode these Windows paths in source.
+>
+> **Docker/Oracle (prepared 2026-12-30):** `Dockerfile` + `docker-compose.yml` + `deploy/oracle/` provide the all-in-one Linux image, Caddy HTTPS, and the Oracle Cloud Always Free runbook. The image was built and run locally (x64): `/api/health` returned the clean seed, Whisper transcribed a 29 s test clip, and FFmpeg exported with captions. Oracle ARM64 wheel availability was checked for faster-whisper/OpenCV/Piper; the actual ARM build and deploy await the operator's Oracle account/VM. `typescript` is a production dependency because `next.config.ts` is loaded at runtime.
 
-**Env vars** (see `.env.example` for the annotated list): `GOOGLE_DRIVE_API_KEY` (Drive link import) · `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN` (Drive private/picker) · `VIMEO_ACCESS_TOKEN` · `YOUTUBE_API_KEY` (optional) · `BFL_API_KEY` (FLUX stills) · `AWS_SES_FROM` (digest email) · `ASR_MODEL` (default `base`) · `ASR_PYTHON` (override Whisper python) · `PIPER_VOICE` · `FFMPEG_PATH` · `HUKORA_DATA_FILE` (store path override) · `HUKORA_OPERATOR_PIN` (enables PIN gate).
+**Env vars** (see `.env.example` for the annotated list): `HUKORA_DOMAIN` (Docker/Caddy only — public hostname, not read by the Next app) · `GOOGLE_DRIVE_API_KEY` (Drive link import) · `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN` (Drive private/picker) · `VIMEO_ACCESS_TOKEN` · `YOUTUBE_API_KEY` (metadata/results only — never a download license) · `BFL_API_KEY` (FLUX stills) · `AWS_SES_FROM` (digest email) · **planned AI adapters:** `DEEPSEEK_API_KEY`/`DEEPSEEK_MODEL`, `ANTHROPIC_API_KEY`/`ANTHROPIC_MODEL` (not wired yet; `/api/health` reports presence only) · `ASR_MODEL` (default `base`) · `ASR_PYTHON` (override Whisper python) · `HF_HOME` (Whisper cache) · `PIPER_VOICE` · `FFMPEG_PATH` · `HUKORA_FONT` (local draft studio font) · `HUKORA_DATA_FILE` (store path override) · `HUKORA_OPERATOR_PIN` (enables PIN gate).
 
 **Restart warnings:** the store is cached in server memory. After schema-shape changes, `.env.local` edits, or external edits to `data/hukora-store.json`, **restart the server** (stale cache previously caused `store.scripts undefined` 500s — fixed by backfill-on-load + restart). Never edit the store file while the server is running.
 
 ## 6. Data model (store entities)
 
-`workspaces` · `episodes` (rights, sourceType, external ref, storedFileName, formatProfile, plan-cap enforced at ingest) · `transcriptSegments` (words[] timings, confidence, speaker) · `clips` (window, prediction, scoreReasons, hookVariants/selectedHook, originalValueStatus/Reasons, similarityWarning, export/poster/pack files, status draft→approved→posted, scheduledAt, scriptId, voiceoverFile, studioFile, characterPrompt) · `hooks` (HookVariant rows) · `predictionLogs` (immutable) · `posts` · `snapshots` (append-only results) · `scripts` · `trends` · `jobs` (transcribe/export/voiceover/video; created→running→done/failed) · `audit`.
+`workspaces` · `episodes` (rights, sourceType, external ref, storedFileName, formatProfile, plan-cap enforced at ingest) · `transcriptSegments` (words[] timings, confidence, speaker) · `clips` (window, prediction, scoreReasons, hookVariants/selectedHook, originalValueStatus/Reasons, similarityWarning, captionStyle, export/poster/pack files, status draft→approved→posted, scheduledAt, scriptId, voiceoverFile, studioFile, characterPrompt) · `hooks` (HookVariant rows) · `predictionLogs` (immutable) · `posts` · `snapshots` (append-only results) · `scripts` · `trends` · `jobs` (transcribe/export/voiceover/video; created→running→done/failed) · `audit`.
 
 Adding a field: add to `ledger-types.ts` as optional → backfill in `store.load()` (`??=`) → seed default in `seedStore()` → use defensively (`?? []`) until backfill lands. Store was reset for handover (2026-12-28): operator test media under `data/uploads`/`data/exports` deleted with it, so the store reseeds the Ep.23–25 demo workspace on boot. Re-import real footage via Drive/upload as needed. Delete `data/hukora-store.json` anytime to reseed clean.
 
@@ -133,7 +145,7 @@ Adding a field: add to `ledger-types.ts` as optional → backfill in `store.load
 
 Health/ops: `GET /health` · `GET /ops/status` · `POST /ops/unlock`
 Workspaces/episodes: `GET|POST /workspaces` · `GET|POST /episodes` (ingest JSON/SRT/VTT) · `GET /episodes/:id` (+segments, clips, scripts) · `POST /episodes/upload` (multipart) · `POST /episodes/import/{drive,vimeo,youtube}` · `POST /episodes/:id/attach` · `POST /episodes/:id/transcribe` · `PATCH /episodes/:id/transcript` · `GET /media/:episodeId` (range streaming)
-Clips: `POST /clips` · `PATCH /clips/:id` (title/timing/hook/character/schedule/approve) · `POST /clips/:id/suggest-clips` is under episodes · `POST /clips/:id/export {force?,voiceover?}` · `POST /clips/:id/post {platform,url?,force?}` · `GET|POST /clips/:id/results` + `POST /clips/:id/results/youtube` (501 w/o key) · `GET /exports/:clipId/:file` (mp4/srt/ass/poster/pack/studio, range-capable) · `GET /jobs/:id`
+Clips: `POST /clips` · `PATCH /clips/:id` (title/timing/hook/character/schedule/approve/**captionStyle**, refused while an export is active) · `POST /clips/:id/suggest-clips` is under episodes · `POST /clips/:id/export {force?,voiceover?}` · `POST /clips/:id/post {platform,url?,force?}` · `GET|POST /clips/:id/results` + `POST /clips/:id/results/youtube` (501 w/o key) · `GET /exports/:clipId/:file` (mp4/srt/ass/poster/pack/studio, range-capable; `?download=1` sets attachment) · `GET /jobs/:id`
 Script/Studio: `GET|POST|PATCH /clips/:id/script` · `POST /clips/:id/script/voiceover` · `POST /clips/:id/studio {action: scenes|render-draft|generate}`
 Review: `GET /ledger` · `GET /calendar` · `GET /scorecard` · `GET|POST /trends` · `PATCH /trends/:id` · `GET /digest` · `POST /digest/email` (501 gated)
 
@@ -149,12 +161,20 @@ Review: `GET /ledger` · `GET /calendar` · `GET /scorecard` · `GET|POST /trend
 | 5 Video Studio | ✅/gated | scenes+character prompts, draft MP4 stitched w/ voiceover, **FLUX 501 gate verified; live generation untested (no key)** |
 | 6 Review | ✅ | post 422 unapproved → approve → schedule → calendar → post 201; scorecard aggregates sane |
 | 7 Radar/digest | ✅/gated | trend capture→link→digest stats/body correct; **email 501 gate verified; live SES send unwired** |
-| Production build | ✅ | `next build` exit 0 (2026-12-28); server runs `next start` |
+| Caption Studio | ✅ | 29 s test source (licensed Mixkit footage + original Piper narration) → Whisper `base` 9 segments/word timings → suggest window 2.6–18.3 s Rule 3 pass → Signal Impact/Bebas Neue export 15.7 s 1080×1920 H.264/AAC (7.3 MB); frames confirm moving Signal accent. Geist + Instrument Serif italic smoke renders also passed; `captions.srt` round-trips; downloads served as attachments. Local dev evidence: `ep-eec10cea` / `clip-50d4d8eb` (media under gitignored `data/uploads` + `data/exports`) |
+| Test gate | ✅ | `npm test` — Vitest 5.1.2, 6 files / 35 tests, ~0.5 s; failures demonstrated during development (SRT separator + speaker-digit bugs fixed) |
+| CI | ✅ config / pending first run | `.github/workflows/ci.yml` runs `npm ci → typecheck → test → build` on main/PRs; the local equivalent passed, workflow has not yet executed on GitHub |
+| Docker image | ✅ local x64 | Multi-stage build completed (`hukora:test`). Container `/api/health` = clean seed; `/ops/unlock` + upload → Whisper base (10 segments) → suggest → export (`7207 KB`) passed inside container; Piper 1.9.3 and faster-whisper/cv2 imports passed. ARM64 wheels verified; Oracle build/deploy pending account/VM |
+| Oracle deploy | ⏳ pending | `deploy/oracle/README.md` + `setup.sh` + compose/Caddy ready. Needs operator signup, 2 OCPU/12 GB Ampere VM, and `.env`. Actual deploy not yet run |
+| Production build | ✅ | `next build` exit 0 (2026-12-30 after Docker/TypeScript move); server runs `next start` |
 
-Re-verify after changes: `npm run typecheck && npm run build`, then smoke `/api/health`, `/app/scorecard`, `/app/radar` (200s), and one pipeline touch per changed slice (see `prompts.md` P2).
+Re-verify after changes: `npm run typecheck && npm test && npm run build`, then smoke `/api/health`, `/app/scorecard`, `/app/radar` (200s), and one pipeline touch per changed slice (see `prompts.md` P2).
 
 ## 9. Known issues & caveats (read before debugging)
 
+- **YouTube source bytes are intentionally unavailable:** links are metadata-only (Rule 2). Official YouTube Data API/OAuth does not expose raw video downloads; no yt-dlp/scraper/downloader is permitted. The only path to clips is the owner's original file — export it from YouTube Studio (where available) or Drive, then upload/attach with rights. `transcribe`/`export` return 422 `upload_required` for link-only episodes. Do not interpret `YOUTUBE_API_KEY` as permission to download.
+- **Caption Studio timing:** word-pop needs ASR word timings (`transcriptSegments[].words`). SRT/paste transcripts have none and render with the selected style's fade/static mode (no invented timings). The web preview approximates the burn-in; the MP4 is authoritative. `captions.srt` is plain text; animated styling lives in the MP4 + `captions.ass`.
+- **AI provider keys are planned:** `DEEPSEEK_API_KEY` and `ANTHROPIC_API_KEY` are documented placeholders only; no route/adapter reads them yet. Add them when the AI adapter slice starts and keep them server-side.
 - **Whisper loader quirk:** `lib/asr_whisper.py` loads WAV via stdlib `wave`→numpy (PyAV in the venv is broken/skewed — do not "simplify" back to `decode_audio`).
 - **Speakers:** always `"Speaker 1"` until diarization adapter exists; operator relabels in editor.
 - **Voiceover length:** TTS audio is trimmed/padded to clip duration at export (`apad`+`atrim`); a short script leaves silence after narration — lengthen script for full coverage.
@@ -162,18 +182,18 @@ Re-verify after changes: `npm run typecheck && npm run build`, then smoke `/api/
 - **Talking-head/two-person E2E** proven via synthetic renders + detector on stock footage; needs one real sample in each format for final sign-off.
 - **Jobs are in-process:** a server restart orphans `running` jobs (mark failed + re-run — seen once when the sandbox wedged under Whisper load; the 4 GB box handles `base` fine).
 - **Single-writer store:** concurrent server instances will clobber each other. Exactly one server process per store file until Postgres.
-- **Sandbox ≠ production:** this workspace runs on a dev sandbox host; durable hosting is Phase 1+ (§10). Secrets live only in `.env.local` (git-ignored).
+- **Sandbox ≠ production:** this workspace runs on a dev sandbox host. The production path is Container/Compose on Oracle Cloud Always Free (§10, `deploy/oracle/README.md`); the Oracle account/VM is still pending. Secrets live only in `.env.local` locally and in `/opt/hukora/app/.env` on the server (both git-ignored).
 
 ## 10. Deployment plan
 
-- **Phase 0 (now):** production build verified; run `next start` anywhere with Node 20+, FFmpeg, Python venv, Piper. Protect `/ops` with `HUKORA_OPERATOR_PIN`. Nightly copy of `data/` off-box.
-- **Phase 1 (this week, ~1 day):** single small VM (Lightsail/EC2 t3.small–medium, 2 vCPU/4 GB), Caddy/Nginx HTTPS for `hukora.app`, systemd unit for `next start`, same sibling Python runtime, daily `data/` backup to S3/rsync. JSON store stays (single writer is fine for one operator).
+- **Phase 0 (now):** Oracle Cloud **Always Free** target — one Ampere A1 VM (2 OCPU/12 GB, Ubuntu 24.04, 100 GB boot), Docker Compose + Caddy HTTPS, persistent `/opt/hukora/data`, automatic `sslip.io` or a real domain. Runbook: `deploy/oracle/README.md`. Protect `/ops` with `HUKORA_OPERATOR_PIN`; back up the data directory.
+- **Phase 1 (after proof):** move to a paid managed VM (Fly.io, Lightsail/EC2 or similar) or keep the Oracle VM if it meets needs. Caddy/Nginx HTTPS for `hukora.app`, daily `data/` backup off-box. JSON store stays (single writer is fine for one operator).
 - **Phase 2 (proper AWS, 1–2 weeks):** EC2 (app+worker split) · **RDS Postgres** (swap `store.ts` impl behind the same seam; migrate JSON→PG once, idempotent script) · **S3** for `data/uploads`+`data/exports` (`uploadsRoot()`/`exportsRoot()` are the seams) · **SQS + worker** for transcribe/export/voiceover/studio jobs · **Secrets Manager** for all keys · CloudWatch logs · budget alerts **$25/$50/$75** · Bedrock Claude (IAM role; draw on AWS community credit first) + DeepSeek behind provider adapters; model names/prices in config only. Wire SES with `AWS_SES_FROM`.
 - **Phase 3 (scale, when revenue proves it):** ALB + autoscaled workers, CDN in front of S3 exports, read replicas only if metrics demand. No Kubernetes, no always-on GPU (per master-plan cost target).
 
 ## 11. Cost estimate — first 3 months
 
-Ranges are planning estimates (us-east on-demand ballpark, 2026) — **verify current AWS pricing at deploy time.** FLUX $0.04/still and Transcribe $0.024/min are list-price knowns; LLM lines are volume-dependent with caps/alerts as the control.
+Ranges are planning estimates (us-east on-demand ballpark, 2026) — **verify current AWS pricing at deploy time.** FLUX $0.04/still and Transcribe $0.024/min are list-price knowns; LLM lines are volume-dependent with caps/alerts as the control. DeepSeek/Claude lines are **planned** (no AI adapter is wired yet; see `.env.example`). The immediate Oracle Always Free path is **$0/month** within the Always Free limits (2 OCPU/12 GB Ampere, 200 GB block storage, 10 TB outbound/month); the paid rows below are for later growth or the separate Fly.io deployment.
 
 | Line | Phase 1 lean (single box, JSON) | Phase 2 recommended (EC2+RDS+S3) |
 |---|---:|---:|
@@ -196,20 +216,21 @@ Offset: DFY target 3 × $300/mo = **$900/mo** covers the recommended tier ~13× 
 
 ## 12. Roadmap — immediate next steps (ordered)
 
-1. **Push git remote + CI gate** (typecheck+build must fail PRs) — P0 hygiene. [prompts.md P7]
-2. **Keys sprint** (operator, ~1h): Drive OAuth trio (picker/private) → test; `BFL_API_KEY` → first live FLUX stills on `clip-2f6fda2f` (expect ≈$0.16 for 4 scenes); YouTube Data key → results pull on a posted clip; Vimeo token → owned-video import test. [P5]
-3. **Vitest for pure libs** (similarity/suggest/script/digest/transcript) — first real test gate. [P6]
-4. **Real posting loop**: approve+schedule 3 clips from `ep-4e33bc74`, post manually, enter/pull day-1/3/7 results, watch scorecard move. This is the product proof.
-5. **Diarization adapter** (pyannote or WhisperX) behind `asr.ts`'s speaker field.
-6. **Phase 1 deploy** (§10) → **Phase 2** Postgres/S3/SQS migration when posting volume makes the JSON store the bottleneck.
-7. Feature backlog (only after the loop is proven with real posts): thumbnail/title lab, comment planner, dubbing — all currently **locked per master plan** (show as locked, don't build).
+1. **Deploy to Oracle Cloud Always Free** — operator creates the account + 2 OCPU/12 GB Ampere VM, then follow `deploy/oracle/README.md`. Docker image, Compose/Caddy, setup script, and HTTPS path are ready. Needs account signup (card/phone verification) and the VM.
+2. **CI gate + branch protection** (workflow is in repo; push it, then enable branch protection with the CI check required) — P0 hygiene. [prompts.md P7]
+3. **Keys sprint** (operator): add `YOUTUBE_API_KEY`, `DEEPSEEK_API_KEY`/`ANTHROPIC_API_KEY` (planned adapters), Drive OAuth trio, `BFL_API_KEY`, and `VIMEO_ACCESS_TOKEN` to the deployment `.env`; test one integration at a time following §5 and P5. YouTube stays metadata/results-only — no downloader. [P5]
+4. **AI provider adapter slice** (DeepSeek + Claude behind `lib/ai.ts` or similar), key-gated 501s, verify current official docs/prices first; use for script/copy assistance, show estimated cost before and actual after. **Planned, not wired.**
+5. **Real posting loop**: import a fresh real episode (Drive regression or owner upload), approve+schedule clips, post manually, enter/pull day-1/3/7 results, watch scorecard move. This is the product proof.
+6. **Diarization adapter** (pyannote or WhisperX) behind `asr.ts`'s speaker field.
+7. **Phase 2** Postgres/S3/SQS migration when posting volume makes the JSON store or local disk the bottleneck.
+8. Feature backlog (only after the loop is proven with real posts): thumbnail/title lab, comment planner, dubbing — all currently **locked per master plan** (show as locked, don't build).
 
 ## 13. Working agreement (for any agent continuing this repo)
 
 Adapted from Master Prompt §10 + top-tier-repo-scaffold DoD:
 1. Before each slice: short plan + files changed + expected cost + needs from operator. One slice at a time; test with a real file; show result; wait for approval.
 2. Verify current official API docs before integrating (never guess parameters/prices). Match the error-gate pattern (501 with setup steps) for key-gated features.
-3. Gates that must pass: `npm run typecheck` **and** `npm run build` + live smoke of touched paths. A gate that cannot fail is not a gate — no placeholder tests, no skipped-forever suites.
+3. Gates that must pass: `npm run typecheck`, `npm test`, **and** `npm run build` + live smoke of touched paths. A gate that cannot fail is not a gate — no placeholder tests, no skipped-forever suites.
 4. Docs must be true: update README/HANDOVER in the same change; label planned work as planned.
 5. Secrets server-side only; show estimated cost before paid actions and actual after; respect per-job caps; generated files to durable storage immediately (today: `data/exports|uploads`).
 6. Rights/originality/approval rules (§1) are product requirements, not suggestions — when a shortcut violates one, stop and surface it.

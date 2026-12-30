@@ -1,0 +1,13 @@
+# Keep secrets, local state and local platform artifacts out of the image.
+.git
+.github
+.env
+.env.*
+node_modules
+.next
+data
+tests
+others
+playwright-report
+test-results
+*.tsbuildinfo

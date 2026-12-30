@@ -32,12 +32,13 @@ export async function GET(
   if (!fs.existsSync(target)) return jsonError("Export not rendered yet.", 404, "not_found");
 
   const size = fs.statSync(target).size;
-  const isSrt = file.endsWith(".srt");
-  const disposition = isSrt ? `attachment; filename="${file}"` : undefined;
+  const isText = file.endsWith(".srt") || file.endsWith(".ass");
+  const wantsDownload = new URL(req.url).searchParams.get("download") === "1";
+  const disposition = isText || wantsDownload ? `attachment; filename="${file}"` : undefined;
   const range = req.headers.get("range");
   const m = range?.match(/bytes=(\d*)-(\d*)/);
 
-  if (m && !isSrt) {
+  if (m && !isText) {
     const start = m[1] ? Number(m[1]) : 0;
     const end = m[2] ? Number(m[2]) : size - 1;
     if (start > end || start >= size) {
@@ -51,6 +52,7 @@ export async function GET(
         "Content-Range": `bytes ${start}-${end}/${size}`,
         "Accept-Ranges": "bytes",
         "Content-Length": String(end - start + 1),
+        ...(disposition ? { "Content-Disposition": disposition } : {}),
       },
     });
   }

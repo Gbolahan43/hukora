@@ -16,6 +16,8 @@ export async function GET() {
       snapshots: store.snapshots.length,
     },
     youtubeApiKeyPresent: Boolean(process.env.YOUTUBE_API_KEY),
+    deepseekApiKeyPresent: Boolean(process.env.DEEPSEEK_API_KEY),
+    anthropicApiKeyPresent: Boolean(process.env.ANTHROPIC_API_KEY),
     operatorPinRequired: Boolean(process.env.HUKORA_OPERATOR_PIN),
   });
 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getStore, logAudit, newId, nowIso, saveStore } from "@/lib/store";
 import { jsonError, readJsonBody, toNum, toStr } from "@/lib/server-http";
 import { RUBRIC_VERSION, RUBRIC_WEIGHTS } from "@/lib/rubric";
+import { defaultCaptionStyle } from "@/lib/captions";
 import type { ClipRecord, HookVariant, PredictionLog } from "@/lib/ledger-types";
 
 export const dynamic = "force-dynamic";
@@ -60,6 +61,7 @@ export async function POST(req: Request) {
     framingMode: toStr(body.framingMode) ?? FRAMING_BY_FORMAT[episode.formatProfile] ?? "face-track-crop",
     status: "draft",
     createdBy: body.createdBy === "ai" ? "ai" : "operator",
+    captionStyle: defaultCaptionStyle(),
     createdAt: nowIso(),
   };
   store.clips.push(clip);

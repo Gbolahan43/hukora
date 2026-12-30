@@ -1,10 +1,10 @@
-# Hukora — live product (Slices 1–7 shipped)
+# Hukora — live product (Slices 1–7 + Caption Studio shipped)
 
-**Status (2026-12-28):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. `next build` ✅ · production server `next start` :3000. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
+**Status (2026-12-30):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with word-animated captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. **Vitest gate: 35 tests passing.** `next build` ✅ · production server `next start` :3000. **Oracle Cloud deployment artifacts included** — see [`deploy/oracle/README.md`](deploy/oracle/README.md) for Always Free ARM VM setup. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
 
-**Stack:** Next.js 15.3 (App Router) + React 19 + TypeScript + Tailwind 4 · JSON file store (single-writer; Postgres planned) · in-process jobs · FFmpeg static · faster-whisper + Piper + OpenCV Python sidecars · key-gated adapters (Drive/YouTube/Vimeo/FLUX/SES).
+**Stack:** Next.js 15.3 (App Router) + React 19 + TypeScript + Tailwind 4 · JSON file store (single-writer; Postgres planned) · in-process jobs · FFmpeg static · faster-whisper + Piper + OpenCV Python sidecars · Vitest 5 · Docker/Compose image for Oracle Ampere · key-gated adapters (Drive/YouTube/Vimeo/FLUX/SES).
 
-**App screens:** `/app` Review · `/app/projects` · `/app/episodes/[id]` editor (transcript, clips, Script/Video Studio) · `/app/calendar` · `/app/scorecard` · `/app/radar` · `/app/learn` · `/app/dfy` · `/app/settings` · `/ops` operator console (PIN via `HUKORA_OPERATOR_PIN`).
+**App screens:** `/app` Review · `/app/projects` · `/app/episodes/[id]` editor (transcript, clips, Caption Studio, Script/Video Studio) · `/app/calendar` · `/app/scorecard` · `/app/radar` · `/app/learn` · `/app/dfy` · `/app/settings` · `/ops` operator console (PIN via `HUKORA_OPERATOR_PIN`).
 
 > Historical notes below (UI origin + changelog) are kept for provenance; where they conflict with the status block above, the status block + `HANDOVER.md` win.
 
@@ -40,7 +40,12 @@ npm run dev        # http://localhost:3000  (/ landing, /app review)
 npm run build && npm run start
 
 npm run typecheck  # REQUIRED gate (tsc --noEmit) — must pass before any "done" claim
+npm test           # REQUIRED gate (Vitest pure-lib suite, 35 tests)
 ```
+
+**Docker/Oracle:** `docker compose up -d --build` builds the all-in-one image
+(Next.js + FFmpeg + Python/Whisper/Piper) and runs it behind Caddy with HTTPS.
+The full Oracle Cloud Always Free runbook is in [`deploy/oracle/README.md`](deploy/oracle/README.md).
 
 Full runbook (Python ASR/TTS runtime in sibling `../asr-runtime/`, FFmpeg, env keys) → `HANDOVER.md` §5. Env: copy `.env.example` → `.env.local` (app boots with no keys; integrations gate off with 501s).
 
@@ -346,3 +351,25 @@ Built back-to-back per operator instruction; each slice typechecked + live-teste
 **Production build: ✅ `next build` exit 0** (2026-12-28, 4 GB sandbox; earlier 2 GB OOMs recorded in Slice 2.5 notes no longer apply). Server runs via `next start`. `.env.example` now documents all keys (Drive/Google OAuth, Vimeo, YouTube, BFL, SES, ASR_MODEL, PIPER_VOICE).
 
 **Still gated on operator keys/accounts** (by design, fail-closed with setup messages): Drive OAuth (API-key path live), Vimeo token, YouTube Data API stats, BFL FLUX generation, SES email, AWS/Postgres/S3 production infra (JSON store + local jobs remain the single-operator implementation).
+
+---
+
+## Caption Studio + test gate + YouTube boundary (2026-12-29)
+
+**YouTube boundary (non-negotiable):** YouTube links remain **metadata/research only**. Neither the YouTube Data API nor YouTube OAuth exposes raw video bytes, and Hukora still does not ship yt-dlp/scrapers/downloader services (Rule 2). To clip a YouTube video, the owner must export the original from YouTube Studio (where available), then upload/attach that file with a rights basis. The UI and the `transcribe`/`export` 422 messages now say this explicitly. There is no downloader behind `YOUTUBE_API_KEY`.
+
+**Caption Studio** (`lib/captions.ts`, `lib/ledger-types.ts`, `lib/render.ts`, `app/api/clips/[id]/route.ts`, `/app/episodes/[id]`)
+- Per-clip `CaptionStyle` with presets (Hukora Classic, Editorial Serif, Signal Impact), selectable fonts (Geist, Instrument Serif, Bebas Neue), size, bold/italic/uppercase, text/accent/outline colours, lower/centre position, and motion (word-pop / fade / static).
+- Word-timed ASR is chunked into short cue groups; word-pop emits one ASS event per active word so the Signal accent visibly moves with the speaker. Transcripts without word timings fall back to segment cadence — no invented timings.
+- Fonts are bundled under `public/fonts/captions/` with SIL OFL license texts shipped alongside; FFmpeg resolves them via `fontsdir` so exports look the same on every host. Live web preview approximates the burn-in.
+- Export writes `captions.ass` (styled/animated), `captions.srt` (portable plain text), `pack.json` (style + word-timed flag) and exposes a true download (`?download=1`) alongside in-browser playback. Styling changes invalidate an existing export; they are refused while a render is active.
+- **Verified end-to-end** with a 29 s test source: licensed Mixkit sample footage + original synthetic Piper narration (rights note `written-permission`) → upload → Whisper `base` 9 segments with word timings → suggest (window 2.6–18.3 s, Rule 3 pass) → Signal Impact/Bebas Neue export → 15.7 s 1080×1920 H.264/AAC, 7.3 MB. Frames confirm the moving Signal accent, and Geist + Instrument Serif italic smoke renders confirm the other bundled fonts. Test media is local/gitignored, not committed.
+
+**Test gate** (`tests/`, `npm test`)
+- Vitest 5.1.2, 35 tests across similarity/original-value, transcript parsing, digest math, script drafting, moment suggestions, and the new caption engine.
+- `npm test` fails-capable: it caught an SRT round-trip bug (adjacent cues lacked the blank-line separator) and a speaker-label parser gap (`Speaker 1:` with digits). Both fixed.
+- **CI:** `.github/workflows/ci.yml` runs `npm ci → typecheck → test → build` on main and PRs. The workflow is in the working tree; it has not yet executed on GitHub and branch protection must be enabled by the operator.
+
+**Env / planned AI:** `.env.example` documents `YOUTUBE_API_KEY` with its metadata-only boundary and adds placeholders for **planned** DeepSeek and Claude adapters (`DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY` plus model vars). No feature reads the AI keys yet; adapters are a later slice, not claimed as live.
+
+**Oracle Cloud Always Free deployment (2026-12-30):** added `Dockerfile`, `docker-compose.yml`, Caddy TLS config, and the `deploy/oracle/` runbook. The all-in-one image was built and run locally: health seeded clean, container Whisper transcribed, and the container exported captions/MP4. The actual ARM VM deploy is pending the operator’s Oracle account and VM creation. This replaces the temporary Cloudflare-tunnel plan as the hosted route; the project still avoids Vercel/Cloudflare Workers unless the media worker is split out later.

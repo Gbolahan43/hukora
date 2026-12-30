@@ -24,8 +24,11 @@ export async function POST(
     return jsonError("Rights not recorded for this episode — Rule 1 blocks processing until rights/proof are on file.", 422, "rights_required");
   }
   if (!episode.storedFileName) {
+    const youtube = episode.sourceType === "youtube" || episode.external?.provider === "youtube";
     return jsonError(
-      "No uploaded file for this episode. Links are metadata-only (Rule 2: no ripping) — upload the recording to transcribe it.",
+      youtube
+        ? "This YouTube import is metadata-only (Rule 2: no ripping). If you own the video, export the original from YouTube Studio, then upload or attach it before transcribing. A YouTube link alone cannot produce clips."
+        : "No uploaded file for this episode. Links are metadata-only (Rule 2: no ripping) — upload the recording to transcribe it.",
       422,
       "upload_required",
     );
