@@ -1,10 +1,10 @@
 # Hukora UI preview on Fly.io
 
-- **Live URL:** <https://hukora-ui.fly.dev>
+- **Live domain:** <https://tryhukora.xyz> · <https://www.tryhukora.xyz> (Fly fallback: <https://hukora-ui.fly.dev>)
 - **App:** `hukora-ui` · org `personal` · region `lhr` (London) · one always-on `shared-cpu-1x` Machine, 512 MB RAM
 - **Image:** `Dockerfile.ui` (Node-only, ~208 MB) · **Fly config:** `fly.toml`
 - **Data:** no volume; JSON store is recreated inside the container on each start
-- **Domain:** `tryhukora.xyz` (and `www.tryhukora.xyz`) — certificates created on Fly, DNS pending registration (see below)
+- **Domain:** `tryhukora.xyz` at Spaceship — apex and `www` live; Let's Encrypt certificates **Issued** (verified 2026-12-30)
 
 This is a **UI preview**, not the production Hukora deployment. It runs the Next.js app and the JSON API from a Node image with **no Python, FFmpeg, Whisper, Piper, or OpenCV**. Media actions fail by design. The full app stays in `Dockerfile` + `docker-compose.yml` for the later DigitalOcean Droplet.
 
@@ -23,7 +23,7 @@ This is a **UI preview**, not the production Hukora deployment. It runs the Next
 
 The API gate is active (`HUKORA_OPERATOR_PIN` is a Fly secret, not in this repo). `/api/health`, `/api/ops/status`, and `/api/ops/unlock` stay public; other `/api/*` calls return **401** without the session cookie. Sample-data screens still render without unlocking.
 
-- Unlock at <https://hukora-ui.fly.dev/ops>; the session is per browser.
+- Unlock at <https://tryhukora.xyz/ops>; the session is per browser.
 - Rotate the PIN (this restarts the Machine and clears the ephemeral store):
 
   ```bash
@@ -51,7 +51,7 @@ fly logs -a hukora-ui
 Smoke test:
 
 ```bash
-curl -fsS https://hukora-ui.fly.dev/api/health
+curl -fsS https://tryhukora.xyz/api/health
 ```
 
 Expected: `ok: true`, seed counts `1 workspace / 3 episodes / 20 clips / 14 snapshots`, and `operatorPinRequired: true`.
@@ -59,7 +59,8 @@ Expected: `ok: true`, seed counts `1 workspace / 3 episodes / 20 clips / 14 snap
 ### Verified (2026-12-30)
 
 - Fly release created one Machine (`829423b7990348`), checks passing; image 208 MB.
-- Live smoke: `/`, `/app`, `/app/projects`, `/app/scorecard`, `/app/calendar`, `/app/radar`, and `/ops` returned 200; `/api/workspaces` was 401 before unlock and 200 after; `/api/episodes`, `/api/scorecard`, `/api/calendar`, and `/api/digest` returned 200 after unlock.
+- Custom domain (verified 2026-12-30 15:43 UTC): public DNS resolves both `tryhukora.xyz` and `www.tryhukora.xyz` to the Fly shared IPv4/IPv6; Fly certificates are **Issued** (Let's Encrypt); HTTP redirects 301 to HTTPS.
+- Live smoke (Fly hostname and both `tryhukora.xyz`/`www`): `/`, `/app`, `/app/projects`, `/app/scorecard`, `/app/calendar`, `/app/radar`, and `/ops` returned 200; `/api/workspaces` was 401 before unlock and 200 after; `/api/episodes`, `/api/scorecard`, `/api/calendar`, and `/api/digest` returned 200 after unlock.
 - Local lightweight container: health seeded clean; `/ops/unlock` + authed APIs passed; no `ffmpeg` or `python3` in the image.
 
 ### Cost
@@ -68,9 +69,9 @@ One always-on `shared-cpu-1x` / 512 MB Machine in `lhr`, no volume. Fly list rat
 
 ## Domain: tryhukora.xyz
 
-`tryhukora.xyz` was unregistered when checked (RDAP 404, no A/AAAA records). Fly certificates for `tryhukora.xyz` and `www.tryhukora.xyz` are already **created** and show **Not verified** until the domain is registered and DNS is set.
+**Status (2026-12-30 15:43 UTC): live.** The domain is registered at **Spaceship** with nameservers `launch1.spaceship.net` / `launch2.spaceship.net`. The records below are set for both apex and `www`; public DNS resolves to the Fly IPs, both Fly certificates are **Issued** (Let's Encrypt), and `https://tryhukora.xyz` + `https://www.tryhukora.xyz` pass the health, page, PIN, and API smoke checks. New-domain delegation took roughly 40 minutes to propagate; no DNS changes were needed after the records were set.
 
-After registering the domain, add these records at the registrar/DNS host:
+Records (already configured; keep for reference or when migrating to DigitalOcean):
 
 | Type | Name | Value |
 |---|---|---|
@@ -81,7 +82,7 @@ After registering the domain, add these records at the registrar/DNS host:
 
 For `www`, an equivalent alternative is `CNAME www -> pzz82rk.hukora-ui.fly.dev` (use either the A/AAAA pair **or** the CNAME). An apex CNAME only works if the DNS provider supports ALIAS/ANAME/CNAME flattening; otherwise use A/AAAA.
 
-If your DNS provider is Cloudflare, start with **proxy off** (DNS only) so Fly can validate the certificates. Then check:
+All of the checks below currently pass. If DNS is ever moved behind a CDN/proxy, start with **proxy off** (DNS only) so Fly can validate the certificates, or add the ownership TXT records below.
 
 ```bash
 fly certs check tryhukora.xyz -a hukora-ui

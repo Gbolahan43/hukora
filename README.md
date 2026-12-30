@@ -1,6 +1,6 @@
 # Hukora — live product (Slices 1–7 + Caption Studio shipped)
 
-**Status (2026-12-30):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with word-animated captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. **Vitest gate: 35 tests passing.** `next build` ✅ · production server `next start` :3000. **Fly.io UI preview is live at <https://hukora-ui.fly.dev>** — Node-only, ephemeral, operator-PIN gated, media actions unavailable; see [`deploy/fly/README.md`](deploy/fly/README.md). The full Docker/Compose stack is prepared for a later DigitalOcean Droplet; Oracle artifacts remain in [`deploy/oracle/README.md`](deploy/oracle/README.md) as a fallback. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
+**Status (2026-12-30):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with word-animated captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. **Vitest gate: 35 tests passing.** `next build` ✅ · production server `next start` :3000. **Fly.io UI preview is live at <https://tryhukora.xyz>** (also <https://www.tryhukora.xyz> and <https://hukora-ui.fly.dev>) — Node-only, ephemeral, operator-PIN gated, media actions unavailable; see [`deploy/fly/README.md`](deploy/fly/README.md). The full Docker/Compose stack is prepared for a later DigitalOcean Droplet; Oracle artifacts remain in [`deploy/oracle/README.md`](deploy/oracle/README.md) as a fallback. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
 
 **Stack:** Next.js 15.5 (App Router) + React 19 + TypeScript + Tailwind 4 · JSON file store (single-writer; Postgres planned) · in-process jobs · FFmpeg static · faster-whisper + Piper + OpenCV Python sidecars · Vitest 5 · Fly preview (`Dockerfile.ui`) + all-in-one Docker/Compose image for the full stack · key-gated adapters (Drive/YouTube/Vimeo/FLUX/SES).
 
@@ -43,7 +43,7 @@ npm run typecheck  # REQUIRED gate (tsc --noEmit) — must pass before any "done
 npm test           # REQUIRED gate (Vitest pure-lib suite, 35 tests)
 ```
 
-**Fly UI preview (live):** <https://hukora-ui.fly.dev> — Node-only `Dockerfile.ui`, one 512 MB Machine, ephemeral store, no media pipeline. The API is PIN-gated; unlock at `/ops`. Runbook: [`deploy/fly/README.md`](deploy/fly/README.md).
+**Fly UI preview (live):** <https://tryhukora.xyz> (also <https://www.tryhukora.xyz> and <https://hukora-ui.fly.dev>) — Node-only `Dockerfile.ui`, one 512 MB Machine, ephemeral store, no media pipeline. The API is PIN-gated; unlock at `/ops`. Runbook: [`deploy/fly/README.md`](deploy/fly/README.md).
 
 **Full-stack Docker:** `docker compose up -d --build` builds the all-in-one image
 (Next.js + FFmpeg + Python/Whisper/Piper) and runs it behind Caddy with HTTPS.
@@ -381,12 +381,12 @@ Built back-to-back per operator instruction; each slice typechecked + live-teste
 
 ## Fly.io UI preview (2026-12-30)
 
-**Fly image + config:** added `Dockerfile.ui` (Node-only, ~208 MB) and `fly.toml`; app `hukora-ui` is live at <https://hukora-ui.fly.dev> (org `personal`, one `shared-cpu-1x` / 512 MB Machine in `lhr`, always on, no volume). Estimated cost ~$3.70/mo at Fly list rates; the org is on the Developer plan.
+**Fly image + config:** added `Dockerfile.ui` (Node-only, ~208 MB) and `fly.toml`; app `hukora-ui` is live at <https://tryhukora.xyz> (also www and hukora-ui.fly.dev; org `personal`, one `shared-cpu-1x` / 512 MB Machine in `lhr`, always on, no volume). Estimated cost ~$3.70/mo at Fly list rates; the org is on the Developer plan.
 
 **What the preview is:** Next.js UI + JSON API only. Sample-data screens (landing, Review, Learn, DFY, Settings) work; Scorecard/Calendar/Radar/live Projects need the `/ops` PIN session. Upload, transcribe, suggest, export, voiceover, FLUX, and import actions fail because the image intentionally has no Python/FFmpeg/Whisper/Piper. The store is ephemeral.
 
 **Smoke-tested live:** `/api/health` seeded clean (1 workspace / 3 episodes / 20 clips / 14 snapshots, `operatorPinRequired: true`); `/`, `/app`, `/app/projects`, `/app/scorecard`, `/app/calendar`, `/app/radar`, `/ops` returned 200; `/api/workspaces` returned 401 without the PIN cookie and 401→200 after unlock; `/api/episodes`, `/api/scorecard`, `/api/calendar`, `/api/digest` returned 200 with the cookie. The local lightweight container passed the same checks and has no `ffmpeg`/`python3`.
 
-**Domain:** `tryhukora.xyz` and `www.tryhukora.xyz` certificates were created on Fly and are **Not verified** pending domain registration/DNS. Required records: A `66.241.125.92`, AAAA `2a09:8280:1::27a:64a4:0` for both apex and `www`. The operator PIN is stored only as a Fly secret; see [`deploy/fly/README.md`](deploy/fly/README.md).
+**Domain:** `tryhukora.xyz` is registered at Spaceship; public DNS resolves both apex and `www` to the Fly IPs (A `66.241.125.92`, AAAA `2a09:8280:1::27a:64a4:0`). Fly certificates for `tryhukora.xyz` and `www.tryhukora.xyz` are **Issued** (Let's Encrypt), HTTP redirects 301 to HTTPS, and both hostnames pass the health/page/PIN/API smoke checks. The operator PIN is stored only as a Fly secret; see [`deploy/fly/README.md`](deploy/fly/README.md).
 
 **Later:** full-stack DigitalOcean Droplet using the existing `Dockerfile` + Compose/Caddy; repoint DNS then.
