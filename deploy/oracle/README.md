@@ -93,9 +93,14 @@ On the VM:
 ```bash
 sudo apt-get update
 sudo apt-get install -y git
-sudo git clone https://github.com/Gbolahan43/hukora.git /opt/hukora/app
+sudo mkdir -p /opt/hukora
+sudo chown "$USER:$USER" /opt/hukora
+git clone https://github.com/Gbolahan43/hukora.git /opt/hukora/app
 cd /opt/hukora/app
 ```
+
+The clone runs as `ubuntu`, not root, so you can edit `.env` in the repo
+directory without permission errors.
 
 The repository is public at the time of writing. If you make it private later,
 add a read-only GitHub deploy key or clone with a fine-grained token; do not put
