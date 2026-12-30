@@ -1,8 +1,8 @@
 # Hukora — live product (Slices 1–7 + Caption Studio shipped)
 
-**Status (2026-12-30):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with word-animated captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. **Vitest gate: 35 tests passing.** `next build` ✅ · production server `next start` :3000. **Oracle Cloud deployment artifacts included** — see [`deploy/oracle/README.md`](deploy/oracle/README.md) for Always Free ARM VM setup. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
+**Status (2026-12-30):** full pipeline live-tested — ingest (upload/Drive/Vimeo/YouTube-link) → Whisper transcribe → clip suggest (rubric scores + hook variants) → 9:16 export with word-animated captions/poster/pack → Script Studio (Piper voiceover) → Video Studio scenes (local draft; FLUX key-gated) → approve/schedule/post gates → results → scorecard + weekly digest. **Vitest gate: 35 tests passing.** `next build` ✅ · production server `next start` :3000. **Fly.io UI preview is live at <https://hukora-ui.fly.dev>** — Node-only, ephemeral, operator-PIN gated, media actions unavailable; see [`deploy/fly/README.md`](deploy/fly/README.md). The full Docker/Compose stack is prepared for a later DigitalOcean Droplet; Oracle artifacts remain in [`deploy/oracle/README.md`](deploy/oracle/README.md) as a fallback. Docs: **`HANDOVER.md`** (state, stack, audit, deployment + 3-month cost) · **`AGENTS.md`** (agent contract) · **`prompts.md`** (copy-paste agent prompts).
 
-**Stack:** Next.js 15.3 (App Router) + React 19 + TypeScript + Tailwind 4 · JSON file store (single-writer; Postgres planned) · in-process jobs · FFmpeg static · faster-whisper + Piper + OpenCV Python sidecars · Vitest 5 · Docker/Compose image for Oracle Ampere · key-gated adapters (Drive/YouTube/Vimeo/FLUX/SES).
+**Stack:** Next.js 15.5 (App Router) + React 19 + TypeScript + Tailwind 4 · JSON file store (single-writer; Postgres planned) · in-process jobs · FFmpeg static · faster-whisper + Piper + OpenCV Python sidecars · Vitest 5 · Fly preview (`Dockerfile.ui`) + all-in-one Docker/Compose image for the full stack · key-gated adapters (Drive/YouTube/Vimeo/FLUX/SES).
 
 **App screens:** `/app` Review · `/app/projects` · `/app/episodes/[id]` editor (transcript, clips, Caption Studio, Script/Video Studio) · `/app/calendar` · `/app/scorecard` · `/app/radar` · `/app/learn` · `/app/dfy` · `/app/settings` · `/ops` operator console (PIN via `HUKORA_OPERATOR_PIN`).
 
@@ -43,9 +43,12 @@ npm run typecheck  # REQUIRED gate (tsc --noEmit) — must pass before any "done
 npm test           # REQUIRED gate (Vitest pure-lib suite, 35 tests)
 ```
 
-**Docker/Oracle:** `docker compose up -d --build` builds the all-in-one image
+**Fly UI preview (live):** <https://hukora-ui.fly.dev> — Node-only `Dockerfile.ui`, one 512 MB Machine, ephemeral store, no media pipeline. The API is PIN-gated; unlock at `/ops`. Runbook: [`deploy/fly/README.md`](deploy/fly/README.md).
+
+**Full-stack Docker:** `docker compose up -d --build` builds the all-in-one image
 (Next.js + FFmpeg + Python/Whisper/Piper) and runs it behind Caddy with HTTPS.
-The full Oracle Cloud Always Free runbook is in [`deploy/oracle/README.md`](deploy/oracle/README.md).
+Use it on the planned DigitalOcean Droplet later; the Oracle Always Free runbook in
+[`deploy/oracle/README.md`](deploy/oracle/README.md) is retained as a host-specific fallback.
 
 Full runbook (Python ASR/TTS runtime in sibling `../asr-runtime/`, FFmpeg, env keys) → `HANDOVER.md` §5. Env: copy `.env.example` → `.env.local` (app boots with no keys; integrations gate off with 501s).
 
@@ -372,4 +375,18 @@ Built back-to-back per operator instruction; each slice typechecked + live-teste
 
 **Env / planned AI:** `.env.example` documents `YOUTUBE_API_KEY` with its metadata-only boundary and adds placeholders for **planned** DeepSeek and Claude adapters (`DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY` plus model vars). No feature reads the AI keys yet; adapters are a later slice, not claimed as live.
 
-**Oracle Cloud Always Free deployment (2026-12-30):** added `Dockerfile`, `docker-compose.yml`, Caddy TLS config, and the `deploy/oracle/` runbook. The all-in-one image was built and run locally: health seeded clean, container Whisper transcribed, and the container exported captions/MP4. The actual ARM VM deploy is pending the operator’s Oracle account and VM creation. This replaces the temporary Cloudflare-tunnel plan as the hosted route; the project still avoids Vercel/Cloudflare Workers unless the media worker is split out later.
+**Oracle Cloud Always Free deployment (2026-12-30):** added `Dockerfile`, `docker-compose.yml`, Caddy TLS config, and the `deploy/oracle/` runbook. The all-in-one image was built and run locally: health seeded clean, container Whisper transcribed, and the container exported captions/MP4. The actual ARM VM deploy has not run: Oracle signup was blocked. The Oracle runbook is retained as a fallback; the chosen full-stack direction is now a DigitalOcean Droplet later. The project still avoids Vercel/Cloudflare Workers unless the media worker is split out later.
+
+---
+
+## Fly.io UI preview (2026-12-30)
+
+**Fly image + config:** added `Dockerfile.ui` (Node-only, ~208 MB) and `fly.toml`; app `hukora-ui` is live at <https://hukora-ui.fly.dev> (org `personal`, one `shared-cpu-1x` / 512 MB Machine in `lhr`, always on, no volume). Estimated cost ~$3.70/mo at Fly list rates; the org is on the Developer plan.
+
+**What the preview is:** Next.js UI + JSON API only. Sample-data screens (landing, Review, Learn, DFY, Settings) work; Scorecard/Calendar/Radar/live Projects need the `/ops` PIN session. Upload, transcribe, suggest, export, voiceover, FLUX, and import actions fail because the image intentionally has no Python/FFmpeg/Whisper/Piper. The store is ephemeral.
+
+**Smoke-tested live:** `/api/health` seeded clean (1 workspace / 3 episodes / 20 clips / 14 snapshots, `operatorPinRequired: true`); `/`, `/app`, `/app/projects`, `/app/scorecard`, `/app/calendar`, `/app/radar`, `/ops` returned 200; `/api/workspaces` returned 401 without the PIN cookie and 401→200 after unlock; `/api/episodes`, `/api/scorecard`, `/api/calendar`, `/api/digest` returned 200 with the cookie. The local lightweight container passed the same checks and has no `ffmpeg`/`python3`.
+
+**Domain:** `tryhukora.xyz` and `www.tryhukora.xyz` certificates were created on Fly and are **Not verified** pending domain registration/DNS. Required records: A `66.241.125.92`, AAAA `2a09:8280:1::27a:64a4:0` for both apex and `www`. The operator PIN is stored only as a Fly secret; see [`deploy/fly/README.md`](deploy/fly/README.md).
+
+**Later:** full-stack DigitalOcean Droplet using the existing `Dockerfile` + Compose/Caddy; repoint DNS then.

@@ -1,6 +1,6 @@
 # Hukora — Handover
 
-_Last updated: 2026-12-30 · Status: **Slices 1–7 + Caption Studio built and live-tested · `npm test` 35/35 ✅ · `next build` ✅ exit 0 · Docker image builds/runs full pipeline ✅ · Oracle Always Free deployment artifacts ready; account/VM provisioning pending**_
+_Last updated: 2026-12-30 · Status: **Slices 1–7 + Caption Studio built and live-tested · `npm test` 35/35 ✅ · `next build` ✅ exit 0 · Docker image builds/runs full pipeline ✅ · Fly.io UI preview live at https://hukora-ui.fly.dev (Node-only; ephemeral store; PIN-gated APIs) · full-stack DigitalOcean Droplet planned later; Oracle signup blocked (artifacts retained)**_
 _Companion docs: `README.md` (changelog + run notes) · `AGENTS.md` (agent contract) · `prompts.md` (copy-paste prompts for agents)._
 
 ## 1. What this project is
@@ -34,7 +34,7 @@ Pipeline: ingest a long video (upload / Drive / Vimeo / YouTube-link) → transc
 | Face detect | **OpenCV 4.10** Haar cascade (`lib/face_crop.py`) | Talking-head crop; missing cv2 → center-crop fallback |
 | External APIs (all key-gated, fail-closed) | Google Drive v3 · YouTube Data/oEmbed · Vimeo · BFL FLUX · AWS SES (digest) · **planned:** DeepSeek + Anthropic Claude | Keys server-side in `.env.local` only — never browser, never repo. AI keys are placeholders until the adapter slice |
 | Tests | ✅ **Vitest 5.1.2 — 35 tests** (`npm test`) | Pure-lib unit gate: similarity/Rule 3, transcript, digest, script drafting, moment suggestions, caption engine |
-| Deployment | **Docker Compose + Caddy → Oracle Cloud Always Free Ampere** | All-in-one image (Node + FFmpeg + Python/Whisper/Piper); 2 OCPU/12 GB VM; `/opt/hukora/data` persisted; TLS via Caddy; runbook: `deploy/oracle/README.md` |
+| Deployment | **Fly.io UI preview (live) + Docker Compose full stack for later** | Preview: https://hukora-ui.fly.dev — Node-only `Dockerfile.ui`, 1 shared-cpu-1x / 512 MB Machine in `lhr`, no volume, ephemeral JSON store, no media pipeline; runbook `deploy/fly/README.md`. Full stack: `Dockerfile` + `docker-compose.yml` + Caddy ready for a DigitalOcean Droplet later. Oracle runbook retained as fallback; signup blocked. Domain `tryhukora.xyz` selected; Fly certs + DNS records prepared (DNS pending registration). |
 | CI | ✅ GitHub Actions workflow (`.github/workflows/ci.yml`) | `npm ci` → typecheck → test → build on push to `main` + PRs; branch protection required-check setup is still manual on GitHub |
 
 Sibling runtime (outside this repo dir, needed to run): `../asr-runtime/` (`.venv/`, `models/`, `piper/`). Pins in `../asr-runtime/runtime-requirements.txt` (recreated 2026-12-28).
@@ -77,7 +77,10 @@ tests/                    Vitest pure-lib tests (35)
 Dockerfile                Node + FFmpeg + Python/Whisper/Piper all-in-one image
 docker-compose.yml        Hukora + Caddy, persistent data mount, health gate
 deploy/oracle/            Oracle Always Free setup script, Caddyfile, full runbook
-middleware.ts             PIN gate for /ops + /api/ops when HUKORA_OPERATOR_PIN set
+Dockerfile.ui             Node-only Fly preview image (no FFmpeg/Python)
+fly.toml                  Fly preview config (hukora-ui, lhr, 512 MB)
+deploy/fly/               Fly preview + tryhukora.xyz DNS/runbook
+middleware.ts             PIN gate for /api/* (except health/status/unlock) when HUKORA_OPERATOR_PIN set
 ```
 
 **Data flow (happy path):** `/ops` upload or import → `episodes` row + rights → transcribe job (ffmpeg extract → Whisper → segments+words) → editor (relabel/edit) → suggest-clips (rubric scores, HookVariants, PredictionLog, Rule3/Rule4 verdicts, posters) → operator trims/selects hook → Caption Studio style → export job (FFmpeg 9:16 + animated ASS + SRT/ASS + pack) → Script Studio (draft/approve/voiceover) → Video Studio (scenes/draft/FLUX) → approve clip → schedule → mark posted (PlatformPost) → results snapshots → ledger/scorecard/digest read the same append-only store.
@@ -129,7 +132,7 @@ npm test           # REQUIRED gate — Vitest (35 pure-lib tests)
 >
 > **Local Windows dev note (verified 2026-12-29):** Windows venvs put Python at `.venv\Scripts\python.exe` (not `.venv/bin/python`) and the default Python install exposes `python.exe`, not `python3`. The running local `.env.local` therefore sets `ASR_PYTHON` + `FFMPEG_PATH` and the sidecar has a local `python3.exe` shim on the dev-server PATH so Piper's `python3 -m piper` call works. The deployed target remains Linux; do not encode these Windows paths in source.
 >
-> **Docker/Oracle (prepared 2026-12-30):** `Dockerfile` + `docker-compose.yml` + `deploy/oracle/` provide the all-in-one Linux image, Caddy HTTPS, and the Oracle Cloud Always Free runbook. The image was built and run locally (x64): `/api/health` returned the clean seed, Whisper transcribed a 29 s test clip, and FFmpeg exported with captions. Oracle ARM64 wheel availability was checked for faster-whisper/OpenCV/Piper; the actual ARM build and deploy await the operator's Oracle account/VM. `typescript` is a production dependency because `next.config.ts` is loaded at runtime.
+> **Docker/Oracle (prepared 2026-12-30):** `Dockerfile` + `docker-compose.yml` + `deploy/oracle/` provide the all-in-one Linux image, Caddy HTTPS, and the Oracle Cloud Always Free runbook. The image was built and run locally (x64): `/api/health` returned the clean seed, Whisper transcribed a 29 s test clip, and FFmpeg exported with captions. Oracle ARM64 wheel availability was checked for faster-whisper/OpenCV/Piper; Oracle signup was later blocked, so the actual ARM build/deploy has not run and the artifacts are retained as a fallback. `typescript` is a production dependency because `next.config.ts` is loaded at runtime.
 
 **Env vars** (see `.env.example` for the annotated list): `HUKORA_DOMAIN` (Docker/Caddy only — public hostname, not read by the Next app) · `GOOGLE_DRIVE_API_KEY` (Drive link import) · `GOOGLE_OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN` (Drive private/picker) · `VIMEO_ACCESS_TOKEN` · `YOUTUBE_API_KEY` (metadata/results only — never a download license) · `BFL_API_KEY` (FLUX stills) · `AWS_SES_FROM` (digest email) · **planned AI adapters:** `DEEPSEEK_API_KEY`/`DEEPSEEK_MODEL`, `ANTHROPIC_API_KEY`/`ANTHROPIC_MODEL` (not wired yet; `/api/health` reports presence only) · `ASR_MODEL` (default `base`) · `ASR_PYTHON` (override Whisper python) · `HF_HOME` (Whisper cache) · `PIPER_VOICE` · `FFMPEG_PATH` · `HUKORA_FONT` (local draft studio font) · `HUKORA_DATA_FILE` (store path override) · `HUKORA_OPERATOR_PIN` (enables PIN gate).
 
@@ -164,8 +167,9 @@ Review: `GET /ledger` · `GET /calendar` · `GET /scorecard` · `GET|POST /trend
 | Caption Studio | ✅ | 29 s test source (licensed Mixkit footage + original Piper narration) → Whisper `base` 9 segments/word timings → suggest window 2.6–18.3 s Rule 3 pass → Signal Impact/Bebas Neue export 15.7 s 1080×1920 H.264/AAC (7.3 MB); frames confirm moving Signal accent. Geist + Instrument Serif italic smoke renders also passed; `captions.srt` round-trips; downloads served as attachments. Local dev evidence: `ep-eec10cea` / `clip-50d4d8eb` (media under gitignored `data/uploads` + `data/exports`) |
 | Test gate | ✅ | `npm test` — Vitest 5.1.2, 6 files / 35 tests, ~0.5 s; failures demonstrated during development (SRT separator + speaker-digit bugs fixed) |
 | CI | ✅ green | `.github/workflows/ci.yml` ran successfully on GitHub for commit `39cce93` (2026-12-30): `npm ci → typecheck → test → build`; branch protection still manual |
-| Docker image | ✅ local x64 | Multi-stage build completed (`hukora:test`). Container `/api/health` = clean seed; `/ops/unlock` + upload → Whisper base (10 segments) → suggest → export (`7207 KB`) passed inside container; Piper 1.9.3 and faster-whisper/cv2 imports passed. ARM64 wheels verified; Oracle build/deploy pending account/VM |
-| Oracle deploy | ⏳ pending | `deploy/oracle/README.md` + `setup.sh` + compose/Caddy ready. Needs operator signup, 2 OCPU/12 GB Ampere VM, and `.env`. Actual deploy not yet run |
+| Docker image | ✅ local x64 | Multi-stage build completed (`hukora:test`). Container `/api/health` = clean seed; `/ops/unlock` + upload → Whisper base (10 segments) → suggest → export (`7207 KB`) passed inside container; Piper 1.9.3 and faster-whisper/cv2 imports passed. ARM64 wheels verified; Oracle build/deploy not run (signup blocked) |
+| Fly UI preview | ✅ live (2026-12-30) | https://hukora-ui.fly.dev — one 512 MB Machine in `lhr`, checks passing, 208 MB image. Live smoke: pages 200; APIs 401 without PIN and 200 after `/ops` unlock; health seeds 1/3/20/14. Image has no FFmpeg/Python (media actions unavailable by design). Domain certs created; waiting registration/DNS. Cost ~$3.70/mo estimate |
+| Oracle deploy | ⏸ not pursued | Oracle signup was blocked. `deploy/oracle/README.md` + `setup.sh` + compose/Caddy remain as a fallback for any Ubuntu Docker host; the chosen full-stack target is a DigitalOcean Droplet later |
 | Production build | ✅ | `next build` exit 0 (2026-12-30 after Docker/TypeScript move); server runs `next start` |
 
 Re-verify after changes: `npm run typecheck && npm test && npm run build`, then smoke `/api/health`, `/app/scorecard`, `/app/radar` (200s), and one pipeline touch per changed slice (see `prompts.md` P2).
@@ -182,18 +186,19 @@ Re-verify after changes: `npm run typecheck && npm test && npm run build`, then 
 - **Talking-head/two-person E2E** proven via synthetic renders + detector on stock footage; needs one real sample in each format for final sign-off.
 - **Jobs are in-process:** a server restart orphans `running` jobs (mark failed + re-run — seen once when the sandbox wedged under Whisper load; the 4 GB box handles `base` fine).
 - **Single-writer store:** concurrent server instances will clobber each other. Exactly one server process per store file until Postgres.
-- **Sandbox ≠ production:** this workspace runs on a dev sandbox host. The production path is Container/Compose on Oracle Cloud Always Free (§10, `deploy/oracle/README.md`); the Oracle account/VM is still pending. Secrets live only in `.env.local` locally and in `/opt/hukora/app/.env` on the server (both git-ignored).
+- **Fly preview is not the full app:** `hukora-ui` is a Node-only preview with an ephemeral JSON store; upload/transcribe/export/voiceover/FLUX/imports fail there. It is for showing the UI, not production work (§10, `deploy/fly/README.md`).
+- **Sandbox ≠ production:** this workspace runs on a dev sandbox host. The only hosted surface is the Node-only Fly UI preview (ephemeral, no media pipeline; §10). The production full-stack route is a DigitalOcean Droplet with the existing Docker Compose/Caddy image later; Oracle signup was blocked and its runbook is retained as a fallback. Secrets live only in `.env.local` locally and the server's git-ignored `.env`.
 
 ## 10. Deployment plan
 
-- **Phase 0 (now):** Oracle Cloud **Always Free** target — one Ampere A1 VM (2 OCPU/12 GB, Ubuntu 24.04, 100 GB boot), Docker Compose + Caddy HTTPS, persistent `/opt/hukora/data`, automatic `sslip.io` or a real domain. Runbook: `deploy/oracle/README.md`. Protect `/ops` with `HUKORA_OPERATOR_PIN`; back up the data directory.
-- **Phase 1 (after proof):** move to a paid managed VM (Fly.io, Lightsail/EC2 or similar) or keep the Oracle VM if it meets needs. Caddy/Nginx HTTPS for `hukora.app`, daily `data/` backup off-box. JSON store stays (single writer is fine for one operator).
+- **Phase 0 (now):** **Fly.io UI preview** live at https://hukora-ui.fly.dev — one always-on `shared-cpu-1x` / 512 MB Machine in `lhr`, no volume, Node-only `Dockerfile.ui` (no Python/FFmpeg/Whisper/Piper). Sample-data screens work; live read screens work after the `/ops` PIN unlock; media actions fail by design. Store is ephemeral. Operator PIN is a Fly secret. Estimated cost ~$3.70/mo. See `deploy/fly/README.md`.
+- **Phase 1 (later):** **DigitalOcean Droplet** — Ubuntu 24.04, Basic 2 vCPU / 4 GB (London or Frankfurt; $24/mo at 2026 pricing), running the full `Dockerfile` + `docker-compose.yml` + Caddy stack with persistent `/opt/hukora/data`, HTTPS for `tryhukora.xyz`, and daily off-box `data/` backup. Deploy the full app together, not UI-on-Fly + API-on-DO (the UI calls relative `/api` paths). Oracle Always Free is not available (signup blocked); `deploy/oracle/` remains as a fallback.
 - **Phase 2 (proper AWS, 1–2 weeks):** EC2 (app+worker split) · **RDS Postgres** (swap `store.ts` impl behind the same seam; migrate JSON→PG once, idempotent script) · **S3** for `data/uploads`+`data/exports` (`uploadsRoot()`/`exportsRoot()` are the seams) · **SQS + worker** for transcribe/export/voiceover/studio jobs · **Secrets Manager** for all keys · CloudWatch logs · budget alerts **$25/$50/$75** · Bedrock Claude (IAM role; draw on AWS community credit first) + DeepSeek behind provider adapters; model names/prices in config only. Wire SES with `AWS_SES_FROM`.
 - **Phase 3 (scale, when revenue proves it):** ALB + autoscaled workers, CDN in front of S3 exports, read replicas only if metrics demand. No Kubernetes, no always-on GPU (per master-plan cost target).
 
 ## 11. Cost estimate — first 3 months
 
-Ranges are planning estimates (us-east on-demand ballpark, 2026) — **verify current AWS pricing at deploy time.** FLUX $0.04/still and Transcribe $0.024/min are list-price knowns; LLM lines are volume-dependent with caps/alerts as the control. DeepSeek/Claude lines are **planned** (no AI adapter is wired yet; see `.env.example`). The immediate Oracle Always Free path is **$0/month** within the Always Free limits (2 OCPU/12 GB Ampere, 200 GB block storage, 10 TB outbound/month); the paid rows below are for later growth or the separate Fly.io deployment.
+Ranges are planning estimates (us-east on-demand ballpark, 2026) — **verify current AWS pricing at deploy time.** FLUX $0.04/still and Transcribe $0.024/min are list-price knowns; LLM lines are volume-dependent with caps/alerts as the control. DeepSeek/Claude lines are **planned** (no AI adapter is wired yet; see `.env.example`). The live **Fly.io UI preview** costs about **$3.70/month** at list rates (one shared-cpu-1x / 512 MB Machine, no volume). The planned **DigitalOcean Droplet** full stack is **$24/month** when started (2 vCPU / 4 GB at 2026 pricing). Oracle Always Free would be $0/month but signup was blocked, so it is not the current path. The paid rows below cover later full-stack growth and AWS (Phase 2).
 
 | Line | Phase 1 lean (single box, JSON) | Phase 2 recommended (EC2+RDS+S3) |
 |---|---:|---:|
@@ -201,7 +206,7 @@ Ranges are planning estimates (us-east on-demand ballpark, 2026) — **verify cu
 | RDS Postgres (db.t4g.micro, 20 GB) | — | $13–16/mo |
 | S3 + requests + transfer | $1–3/mo | $2–6/mo |
 | Secrets Manager / CloudWatch | $0–1/mo | $2–4/mo |
-| Domain (hukora.app, amortized) | ~$1/mo | ~$1/mo |
+| Domain (tryhukora.xyz, amortized) | ~$1/mo | ~$1/mo |
 | SES digest email | $0 (gated/preview) | ~$0 |
 | **Infra subtotal** | **~$22–40/mo** | **~$48–72/mo** |
 | ASR (self-hosted Whisper = $0 marginal; or Amazon Transcribe 600 min/mo) | $0 (≤$15 alt.) | $0 (≤$15 alt.) |
@@ -216,7 +221,7 @@ Offset: DFY target 3 × $300/mo = **$900/mo** covers the recommended tier ~13× 
 
 ## 12. Roadmap — immediate next steps (ordered)
 
-1. **Deploy to Oracle Cloud Always Free** — operator creates the account + 2 OCPU/12 GB Ampere VM, then follow `deploy/oracle/README.md`. Docker image, Compose/Caddy, setup script, and HTTPS path are ready. Needs account signup (card/phone verification) and the VM.
+1. **Domain + full-stack hosting later** — register `tryhukora.xyz`, then set the Fly preview A/AAAA records (certificates are already created; see `deploy/fly/README.md`). When ready, create the DigitalOcean Droplet and deploy the full Docker/Compose stack with Caddy, then repoint DNS. Oracle runbook remains a fallback (signup was blocked).
 2. **CI gate + branch protection** (workflow runs and the first GitHub CI run is green; enable branch protection with the CI check required) — P0 hygiene. [prompts.md P7]
 3. **Keys sprint** (operator): add `YOUTUBE_API_KEY`, `DEEPSEEK_API_KEY`/`ANTHROPIC_API_KEY` (planned adapters), Drive OAuth trio, `BFL_API_KEY`, and `VIMEO_ACCESS_TOKEN` to the deployment `.env`; test one integration at a time following §5 and P5. YouTube stays metadata/results-only — no downloader. [P5]
 4. **AI provider adapter slice** (DeepSeek + Claude behind `lib/ai.ts` or similar), key-gated 501s, verify current official docs/prices first; use for script/copy assistance, show estimated cost before and actual after. **Planned, not wired.**

@@ -10,8 +10,11 @@ npm run dev                 # dev server :3000
 npm run build && npm run start   # production
 npm run typecheck           # REQUIRED gate (tsc --noEmit, strict)
 npm test                    # REQUIRED gate (Vitest: pure-lib tests)
-docker compose up -d --build # Oracle/Docker deployment (see deploy/oracle/README.md)
+docker compose up -d --build # full-stack Docker (VM/Droplet; see deploy/oracle/README.md)
+fly deploy --config fly.toml --ha=false --remote-only -a hukora-ui  # Node-only Fly UI preview
 ```
+
+**Hosted preview:** the Fly app `hukora-ui` runs `Dockerfile.ui` (Node only, ephemeral JSON store, PIN-gated APIs, no Python/FFmpeg). It is for showing the UI, not the media pipeline; the full stack is `Dockerfile` + `docker-compose.yml` for a VM/Droplet (`deploy/fly/README.md`).
 
 Python runtime (sibling dir `../asr-runtime/`): `.venv/bin/pip install faster-whisper==1.2.1 numpy opencv-python-headless==4.10.0.84`; Piper via **system** `python3 -m pip install piper-tts` (venv python lacks it). Pins: `runtime-requirements.txt`.
 

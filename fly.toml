@@ -1,0 +1,37 @@
+# Hukora UI preview on Fly.io (lightweight Node image).
+# Full app (media pipeline) is deployed later; this preview uses ephemeral
+# container data and no local media tooling. See deploy/fly/README.md.
+app = "hukora-ui"
+primary_region = "lhr"
+kill_signal = "SIGINT"
+kill_timeout = 5
+
+[build]
+  dockerfile = "Dockerfile.ui"
+
+[env]
+  NODE_ENV = "production"
+  HOSTNAME = "0.0.0.0"
+  PORT = "3000"
+  HUKORA_DATA_FILE = "/app/hukora-web/data/hukora-store.json"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"
+
+[checks.health]
+  grace_period = "15s"
+  interval = "30s"
+  method = "GET"
+  path = "/api/health"
+  timeout = "5s"
+  type = "http"

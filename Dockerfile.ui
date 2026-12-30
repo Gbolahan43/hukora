@@ -1,0 +1,36 @@
+# Hukora UI preview image for Fly.io.
+# Node + Next.js only: no Python/FFmpeg/Whisper/Piper runtime.
+# Screens backed by sample data render; live media actions (transcribe, export,
+# voiceover, FLUX, imports) are intentionally unavailable in this image.
+# The full stack stays in Dockerfile / docker-compose.yml.
+
+FROM node:22-bookworm-slim AS deps
+WORKDIR /app/hukora-web
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM node:22-bookworm-slim AS builder
+WORKDIR /app/hukora-web
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS=--max-old-space-size=4096
+COPY --from=deps /app/hukora-web/node_modules ./node_modules
+COPY . .
+RUN npm run build \
+    && npm prune --omit=dev \
+    && rm -rf .next/cache
+
+FROM node:22-bookworm-slim AS runner
+WORKDIR /app/hukora-web
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000 \
+    HUKORA_DATA_FILE=/app/hukora-web/data/hukora-store.json
+
+COPY --from=builder --chown=node:node /app/hukora-web ./
+RUN mkdir -p /app/hukora-web/data && chown node:node /app/hukora-web/data
+
+USER node
+EXPOSE 3000
+CMD ["npm", "run", "start"]
